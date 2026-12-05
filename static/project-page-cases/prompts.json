@@ -9,7 +9,7 @@
       "source_prompt": "Photorealistic grand natural history museum hall bathed in soft cool overhead daylight from glass skylight vaults and warm museum gallery accents on a mounted fossilized Tyrannosaurus rex skeleton atop a pale travertine marble plinth. Replace vivid crimson geometry markers with mineralized pale-ivory fossil bone and bronze armature; replace azure geometry markers with an antique brass museum plaque. Zero visitors, clean architectural lighting, rich limestone depth.",
       "threejs_sha256": "2e544f3342f5f5ebfc78cd463a2b00763184be58111c13d431e3b78274355cf7",
       "display_code_video_model": "output/Museum_Dino_01.mp4",
-      "display_code_video_model_sha256": "33bd13e65b40e0829e830e6886670ce86b644a7f71a37b7a251cec7e4554913c",
+      "display_code_video_model_sha256": "83021f7239de5c2fb98e5683ca392debc4385e633117f0f56a7e7554a42ba35f",
       "interactive_source": "Museum_Dino_01/"
     },
     {
