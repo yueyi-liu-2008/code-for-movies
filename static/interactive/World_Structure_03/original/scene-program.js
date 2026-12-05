@@ -5,7 +5,7 @@ export const FPS = 24;
 export const FRAMES = 192;
 
 export const IDENTITY_COLORS = {
-  "green_bench": "#e03460"
+  "green_iron_bench": "#e03460"
 };
 
 export const WORLD_SCENES = [
@@ -17,35 +17,24 @@ export const WORLD_SCENES = [
 
 export const WORLD_ENTITIES = [
   {
-    "id": "green_bench",
+    "id": "green_iron_bench",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
-      0.0,
+      0.22,
       0.0,
       0.0
     ],
-    "parts": 16
+    "parts": 15
   },
   {
-    "id": "sidewalk_curb",
+    "id": "newsstand_kiosk",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
+      -1.65,
       0.0,
-      0.0,
-      -1.9
-    ],
-    "parts": 3
-  },
-  {
-    "id": "newsstand",
-    "kind": "prop",
-    "scene_id": "street_corner",
-    "position": [
-      -0.63,
-      0.14,
-      -1.85
+      -2.6
     ],
     "parts": 5
   },
@@ -54,22 +43,44 @@ export const WORLD_ENTITIES = [
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
-      1.35,
-      0.14,
-      -1.05
+      1.62,
+      0.0,
+      -1.87
     ],
-    "parts": 21
+    "parts": 12
   },
   {
-    "id": "storefront_facade",
+    "id": "tree_pit_curb",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
+      1.62,
       0.0,
-      0.14,
-      -4.0
+      -1.87
     ],
-    "parts": 6
+    "parts": 4
+  },
+  {
+    "id": "left_building",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      -2.1,
+      0.0,
+      -5.2
+    ],
+    "parts": 28
+  },
+  {
+    "id": "right_building",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      3.2,
+      0.0,
+      -6.8
+    ],
+    "parts": 28
   },
   {
     "id": "street_corner_shell",
@@ -78,60 +89,49 @@ export const WORLD_ENTITIES = [
     "position": [
       0.0,
       0.0,
-      0.0
+      -2.0
     ],
     "parts": 16
   },
   {
-    "id": "autumn_leaf_carpet",
+    "id": "late_autumn_foliage",
     "kind": "architecture",
     "scene_id": "street_corner",
     "position": [
-      0.2,
+      0.7,
       0.0,
-      -0.1
+      -0.5
     ],
-    "parts": 30
+    "parts": 25
   },
   {
-    "id": "closed_newsstand_shutter",
-    "kind": "architecture",
-    "scene_id": "street_corner",
-    "position": [
-      -0.6,
-      0.88,
-      -1.45
-    ],
-    "parts": 20
-  },
-  {
-    "id": "winter_snow_cover",
+    "id": "winter_snow_closed_kiosk",
     "kind": "architecture",
     "scene_id": "street_corner",
     "position": [
       0.0,
       0.0,
-      0.0
+      -1.2
     ],
-    "parts": 16
+    "parts": 27
   }
 ];
 
 export function shot_1_camera(frame) {
   // Scene: street_corner | Frames: [0..95]
-  // Hard cut at the exact same locked-off camera height, framing, and orientation into deep autumn: the ginkgo tree glows so
-  const startCamera = {"frame": 0, "position": [-0.13132229604267168, 0.9173593377302939, 3.3416819461500484], "target": [0.04734546985268406, 0.8070334680242603, 0.2372829649138395], "fov": 33.47};
-  const endCamera = {"frame": 0, "position": [-0.13132229604267168, 0.9173593377302939, 3.3416819461500484], "target": [0.04734546985268406, 0.8070334680242603, 0.2372829649138395], "fov": 33.47};
-  const tracked = ["green_bench"];
+  // Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in crisp la
+  const startCamera = {"frame": 0, "position": [-0.059515656388612226, 1.5786757826165276, 3.752221733873841], "target": [-0.00301930855285875, 1.0754271854299455, -3.243798014411355], "fov": 47.17};
+  const endCamera = {"frame": 0, "position": [-0.059515656388612226, 1.5786757826165276, 3.752221733873841], "target": [-0.00301930855285875, 1.0754271854299455, -3.243798014411355], "fov": 47.17};
+  const tracked = ["green_iron_bench"];
   return { startCamera, endCamera, tracked };
 }
 
 export function shot_2_camera(frame) {
   // Scene: street_corner | Frames: [96..191]
-  // Hard cut at the exact same locked-off camera height, framing, and orientation into a still winter dawn: fresh snow cover
-  const startCamera = {"frame": 96, "position": [-0.09868766951036996, 1.2326649440247799, 2.732739533716844], "target": [0.00816497664702455, 0.9252774926981713, -1.1901962721467374], "fov": 49.241};
-  const endCamera = {"frame": 96, "position": [-0.09868766951036996, 1.2326649440247799, 2.732739533716844], "target": [0.00816497664702455, 0.9252774926981713, -1.1901962721467374], "fov": 49.241};
-  const tracked = ["green_bench"];
+  // Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blu
+  const startCamera = {"frame": 96, "position": [0.11247036399682564, 1.5773893120637563, 3.7770557723243154], "target": [0.006364433205979084, 1.0369817712578142, -3.413752240031207], "fov": 45.537};
+  const endCamera = {"frame": 96, "position": [0.11247036399682564, 1.5773893120637563, 3.7770557723243154], "target": [0.006364433205979084, 1.0369817712578142, -3.413752240031207], "fov": 45.537};
+  const tracked = ["green_iron_bench"];
   return { startCamera, endCamera, tracked };
 }
 

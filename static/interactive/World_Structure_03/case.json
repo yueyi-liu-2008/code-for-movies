@@ -1,25 +1,21 @@
 {
   "case_id": "c5-seasons",
   "session": "Persistent 3D World & Time Span",
-  "prompt": "16:9 naturalistic cinematic realism on a locked-off tripod at identical eye-level height and heading across all clips; light shifts from bright dappled early-summer sun to crisp golden late-autumn afternoon to pale blue-gray winter dawn, accompanied by seasonal street-corner ambience of soft breeze and cicadas, rustling dry leaves, and hushed wintry dawn stillness. Paved urban sidewalk street corner bordered by a low granite curb; the Green Iron Bench sits center-foreground facing straight toward the camera, a mature ginkgo tree rises along the right sidewalk edge beside the bench, an old street newsstand with a corrugated metal roller shutter stands slightly recessed on the left behind the bench, and quiet masonry storefronts frame the background street. Hard cut at the exact same locked-off camera height, framing, and orientation into a still winter dawn: fresh snow covers the sidewalk and thickly blankets the seat and backrest of the Green Iron Bench while the exact same rusted patch on its right armrest still peeks clearly out from beneath the snow; the ginkgo tree stands as bare dark branches and the old newsstand's corrugated roller shutter is pulled fully down; faint cold air stirs loose snow grains as the static shot holds still to the end.",
+  "prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
   "fps": 24.0,
   "frames": 192,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "6604ec855154da3e9a27d66a37be3f20c7288a82c142859359fe86c8d57126bf",
+  "threejs_sha256": "1d3d7ad7e83143e8db5f8a0b9372fdf2dc42ce8026e68897d633aa7bd1a21e96",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Autumn leaves",
+      "name": "Shot 1 · Autumn leaves & open kiosk",
       "frame": 0
     },
     {
-      "name": "Cut · Summer foliage (f96)",
+      "name": "Cut · Winter snow & closed shutter (f96)",
       "frame": 96
-    },
-    {
-      "name": "Cut · Winter snow (f140)",
-      "frame": 140
     }
   ],
   "default_cutaway": false,
@@ -27,7 +23,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "6604ec855154da3e9a27d66a37be3f20c7288a82c142859359fe86c8d57126bf",
+      "sha256": "1d3d7ad7e83143e8db5f8a0b9372fdf2dc42ce8026e68897d633aa7bd1a21e96",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -47,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "5f62862688c1c35ce2223483c1d773b62ae0df1ec030891adb93d1b5bf961297"
+      "sha256": "03c988a38c6fa8ffb85b33d2fdaea44d25f1ca5242d9760280520d19cbaa7e8c"
     }
   ]
 }
