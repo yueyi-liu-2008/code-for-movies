@@ -118,7 +118,7 @@ async function initialize(){
     const mosaic=button('','category-mosaic');mosaic.setAttribute('aria-label',`Explore ${trigger.textContent} results`);
     const pile=document.createElement('span');pile.className='mosaic-frames';
     const other=links.filter(n=>n.dataset.case!==card.dataset.case|| (n.dataset.selection||'')!==(card.dataset.selection||''));
-    other.slice(0,4).forEach((link,index)=>{
+    (other.length?other:links).slice(0,4).forEach((link,index)=>{
       const key=[shell.id,link.dataset.case,link.dataset.caseB||'',link.dataset.selection||''].join('|');
       // Request only the final full-resolution frame, never a low-res image
       // followed by a second download. Offscreen collages wait their turn.

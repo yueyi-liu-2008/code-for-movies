@@ -8,9 +8,6 @@
   "shot-transitions|kite-workbench-cut||": {
     "src": "static/images/first-frames-native/Shot_Transition_03.webp"
   },
-  "shot-transitions|rain-shop-return||": {
-    "src": "static/images/first-frames-native/Shot_Transition_04.webp"
-  },
   "occlusion-consistency|rain-corridor-cut||": {
     "src": "static/images/first-frames-native/Occlusion_Identity_01.webp"
   },
@@ -34,11 +31,5 @@
   },
   "long-horizon-style|c5-seasons||": {
     "src": "static/images/first-frames-native/Time_Span_01.webp"
-  },
-  "long-horizon-style|d4-house-decades||": {
-    "src": "static/images/first-frames-native/Time_Span_02.webp"
-  },
-  "long-horizon-style|c4-day-night||": {
-    "src": "static/images/first-frames-native/Time_Span_03.webp"
   }
 }
