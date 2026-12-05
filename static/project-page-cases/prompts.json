@@ -7,9 +7,9 @@
       "case_id": "dino-museum-cuts",
       "display_name": "Museum_Dino_01",
       "source_prompt": "",
-      "threejs_sha256": "b32298baaa9c805606f55bf240dd08d34d471294bf84c64f50ec2778a91dcb32",
+      "threejs_sha256": "5d17c88eacfe9bb54ab5e001ca61b4fb27e83ddcbe1381173ba9acfd1c55baaf",
       "display_code_video_model": "output/Museum_Dino_01.mp4",
-      "display_code_video_model_sha256": "804cd08a27122bf14c08d6929ad4fe8548e3d6754fa601dc604201b819f85393",
+      "display_code_video_model_sha256": "a85d96c53faae2c0fc44e71e6c7a31d08e72e48fe03689ff5496d8c36b23db6e",
       "interactive_source": "Museum_Dino_01/"
     },
     {
