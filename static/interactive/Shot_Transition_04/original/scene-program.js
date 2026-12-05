@@ -2,217 +2,274 @@
 import { mountWhiteModelRuntime } from '../../vendors/code-for-movies/runtime-driver.js';
 
 export const FPS = 24;
-export const FRAMES = 288;
+export const FRAMES = 144;
 
 export const IDENTITY_COLORS = {
-  "packing-scissors": "#338bed",
-  "lin-lan": "#2449FF",
-  "xiao-man": "#FFA600",
-  "swallow-kite": "#FF315C",
-  "wooden-spool": "#00C753"
+  "old_xu": "#B7536B",
+  "zhou_ning": "#4166D1",
+  "fern_music_box": "#23A58B"
 };
 
 export const WORLD_SCENES = [
   {
-    "id": "workshop",
+    "id": "watch_shop",
+    "kind": "scene"
+  },
+  {
+    "id": "rain_walkway",
     "kind": "scene"
   }
 ];
 
 export const WORLD_ENTITIES = [
   {
-    "id": "workshop-shell",
+    "id": "shop_shell",
     "kind": "architecture",
-    "scene_id": "workshop",
+    "scene_id": "watch_shop",
     "position": [
       0,
+      -0.1,
+      -0.25
+    ],
+    "parts": 6
+  },
+  {
+    "id": "rear_window",
+    "kind": "architecture",
+    "scene_id": "watch_shop",
+    "position": [
+      -0.67,
+      1.12,
+      -2.07
+    ],
+    "parts": 10
+  },
+  {
+    "id": "green_drawer_cabinet",
+    "kind": "architecture",
+    "scene_id": "watch_shop",
+    "position": [
+      -0.32,
       0,
-      0
+      -1.76
+    ],
+    "parts": 18
+  },
+  {
+    "id": "shop_door",
+    "kind": "architecture",
+    "scene_id": "watch_shop",
+    "position": [
+      1.82,
+      0,
+      -2.08
     ],
     "parts": 11
   },
   {
-    "id": "workshop-window",
+    "id": "tool_board",
     "kind": "architecture",
-    "scene_id": "workshop",
+    "scene_id": "watch_shop",
     "position": [
-      -2.3,
-      1.28,
-      -0.875
+      1.03,
+      1.15,
+      -1.976
     ],
-    "parts": 7
+    "parts": 10
   },
   {
-    "id": "workshop-entry",
+    "id": "left_shop_shelving",
     "kind": "architecture",
-    "scene_id": "workshop",
+    "scene_id": "watch_shop",
     "position": [
-      1.4,
+      -2.04,
       0,
-      -3
+      -1.29
     ],
-    "parts": 8
-  },
-  {
-    "id": "porch-column",
-    "kind": "architecture",
-    "scene_id": "workshop",
-    "position": [
-      1.75,
-      -0.06,
-      -4.45
-    ],
-    "parts": 3
+    "parts": 4
   },
   {
     "id": "workbench",
-    "kind": "prop",
-    "scene_id": "workshop",
+    "kind": "architecture",
+    "scene_id": "watch_shop",
     "position": [
-      -1.83,
+      -0.35,
       0,
-      -0.72
+      0
     ],
     "parts": 7
   },
   {
-    "id": "wall-kite-hook",
+    "id": "ivory_desk_lamp",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "watch_shop",
     "position": [
-      -0.67,
-      2.06,
-      -2.88
+      -1.14,
+      0.94,
+      0.17
+    ],
+    "parts": 7
+  },
+  {
+    "id": "rear_watch_display",
+    "kind": "prop",
+    "scene_id": "watch_shop",
+    "position": [
+      -0.15,
+      1.14,
+      -1.75
+    ],
+    "parts": 9
+  },
+  {
+    "id": "rear_counter_clock",
+    "kind": "prop",
+    "scene_id": "watch_shop",
+    "position": [
+      0.49,
+      1.14,
+      -1.7
     ],
     "parts": 3
   },
   {
-    "id": "chair-window",
+    "id": "bench_glass_dome",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "watch_shop",
     "position": [
-      -1.28,
-      0,
-      0.73
-    ],
-    "parts": 8
-  },
-  {
-    "id": "chair-carton",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.8,
-      0,
-      -2.29
-    ],
-    "parts": 8
-  },
-  {
-    "id": "packing-carton",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.69,
-      0,
-      -1.15
-    ],
-    "parts": 6
-  },
-  {
-    "id": "carton-kite",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.73,
-      0.28,
-      -1.17
-    ],
-    "parts": 6
-  },
-  {
-    "id": "packing-scissors",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -1.56,
-      0.86,
-      -0.65
+      -1.39,
+      0.94,
+      0.23
     ],
     "parts": 4
   },
   {
-    "id": "bench-supplies",
-    "kind": "prop",
-    "scene_id": "workshop",
+    "id": "old_xu",
+    "kind": "person",
+    "scene_id": "watch_shop",
     "position": [
-      -1.85,
-      0.86,
-      -0.82
+      -0.53,
+      0,
+      -0.66
+    ],
+    "parts": 19
+  },
+  {
+    "id": "zhou_ning",
+    "kind": "person",
+    "scene_id": "watch_shop",
+    "position": [
+      1.18,
+      0,
+      -0.19
+    ],
+    "parts": 19
+  },
+  {
+    "id": "fern_music_box",
+    "kind": "prop",
+    "scene_id": "watch_shop",
+    "position": [
+      0.64,
+      0.94,
+      -0.21
+    ],
+    "parts": 23
+  },
+  {
+    "id": "walkway_paving",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
+    "position": [
+      -1.2,
+      -0.14,
+      -3.51
     ],
     "parts": 8
   },
   {
-    "id": "lin-lan",
-    "kind": "person",
-    "scene_id": "workshop",
+    "id": "walkway_west_pillar",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
     "position": [
-      -1.13,
+      -3.62,
       0,
-      -0.53
+      -4.69
     ],
-    "parts": 15
+    "parts": 3
   },
   {
-    "id": "xiao-man",
-    "kind": "person",
-    "scene_id": "workshop",
+    "id": "walkway_middle_pillar",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
     "position": [
-      -1.19,
+      -0.92,
       0,
-      -1.8
+      -4.69
     ],
-    "parts": 14
+    "parts": 3
   },
   {
-    "id": "swallow-kite",
-    "kind": "prop",
-    "scene_id": "workshop",
+    "id": "walkway_east_pillar",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
     "position": [
-      -1.66,
-      0.86,
-      -1.11
+      1.78,
+      0,
+      -4.69
     ],
-    "parts": 12
+    "parts": 3
   },
   {
-    "id": "wooden-spool",
-    "kind": "prop",
-    "scene_id": "workshop",
+    "id": "courtyard_planting_strip",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
     "position": [
-      -1.62,
-      0.86,
-      -1.7
+      -1.2,
+      -0.07,
+      -11.76
     ],
-    "parts": 4
+    "parts": 13
+  },
+  {
+    "id": "courtyard_far_building",
+    "kind": "architecture",
+    "scene_id": "rain_walkway",
+    "position": [
+      -1.2,
+      0.07,
+      -13.42
+    ],
+    "parts": 17
+  },
+  {
+    "id": "window_side_case_clock",
+    "kind": "prop",
+    "scene_id": "watch_shop",
+    "position": [
+      0.23,
+      1.14,
+      -1.83
+    ],
+    "parts": 6
   }
 ];
 
 export function shot_1_camera(frame) {
-  // Scene: workshop | Frames: [0..143]
-  // Hold a steady bench-side two-shot from 0 to 6 seconds, with Lin Lan on screen left, Xiao Man on screen right and the fla
-  const startCamera = {"frame": 0, "position": [0.95, 1.6, 1.22], "target": [-1.19, 1.18, -1.29], "fov": 31};
-  const endCamera = {"frame": 0, "position": [0.95, 1.6, 1.22], "target": [-1.19, 1.18, -1.29], "fov": 31};
-  const tracked = ["lin-lan", "xiao-man", "swallow-kite"];
+  // Scene: rain_walkway | Frames: [0..47]
+  // From the west end of the sheltered walkway, hold a waist-up three-quarter view that reveals the other side of Zhou Ning'
+  const startCamera = {"frame": 0, "position": [-4.16, 1.43, -2.37], "target": [-3.43, 1.27, -3.89], "fov": 33};
+  const endCamera = {"frame": 0, "position": [-4.16, 1.43, -2.37], "target": [-3.43, 1.27, -3.89], "fov": 33};
+  const tracked = ["zhou_ning", "fern_music_box"];
   return { startCamera, endCamera, tracked };
 }
 
 export function shot_2_camera(frame) {
-  // Scene: workshop | Frames: [144..287]
-  // Hard cut at exactly 6 seconds to a locked oblique tabletop close-up. Show the ragged inner right-wing tear, both sets of
-  const startCamera = {"frame": 144, "position": [-0.08, 1.67, -0.45], "target": [-1.44, 0.88, -1.16], "fov": 30};
-  const endCamera = {"frame": 144, "position": [-0.08, 1.67, -0.45], "target": [-1.44, 0.88, -1.16], "fov": 30};
-  const tracked = ["lin-lan", "xiao-man", "swallow-kite", "wooden-spool", "packing-scissors"];
+  // Scene: watch_shop | Frames: [48..143]
+  // Hard cut at 2.00 seconds to just inside the shop door, looking diagonally across the room from the jamb. Pick up Zhou Ni
+  const startCamera = {"frame": 48, "position": [2.17, 1.49, -1.91], "target": [0.78, 1.29, -0.99], "fov": 53};
+  const endCamera = {"frame": 118, "position": [2.17, 1.49, -1.91], "target": [0.34, 1.17, -0.36], "fov": 43};
+  const tracked = ["zhou_ning", "old_xu", "fern_music_box"];
   return { startCamera, endCamera, tracked };
 }
 

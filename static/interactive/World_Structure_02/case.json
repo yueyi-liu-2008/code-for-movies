@@ -1,29 +1,17 @@
 {
-  "case_id": "d4-house-decades",
-  "session": "Persistent 3D World & Time Span",
-  "prompt": "16:9 photorealistic architectural time-passage study, locked-off eye-level tripod shot, natural soft daylight with drifting cloud light, ambient breeze through sycamore leaves and quiet street atmosphere. Front exterior of a two-story brick-and-timber townhouse facing a narrow paved street: spotless whitewashed lime-plaster walls, dark pitched tiled roof eaves, centered ground-floor wooden doorway with lintel, symmetrical newly painted ochre-red wooden-framed windows on both stories including a second-floor right window, and a slender straight young sycamore tree planted in front of the house just left of the entrance. Hard cut ten years later from the exact same locked-off camera position; full steel scaffolding surrounds the aged townhouse with green safety netting rippling faintly across the entire first floor, while the Blue-and-white house plaque hangs temporarily wired to the scaffolding's front edge at the exact same height as the doorway lintel and the mature sycamore's leaves rustle beside the upper poles and eaves, holding steady to the end.",
+  "case_id": "kite-workshop-world",
+  "session": "Persistent 3D World & Vehicle Orbit",
+  "prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
   "fps": 24.0,
-  "frames": 192,
+  "frames": 288,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "4024af6172fc0e592d28a0d3cdfb21d20350bbef24d8f6a15f14bb844d35cbea",
+  "threejs_sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Era 1 · Fresh facade",
+      "name": "Workshop continuous orbit",
       "frame": 0
-    },
-    {
-      "name": "Cut · Weathered (f44)",
-      "frame": 44
-    },
-    {
-      "name": "Cut · Next decade (f96)",
-      "frame": 96
-    },
-    {
-      "name": "Cut · Scaffolding (f140)",
-      "frame": 140
     }
   ],
   "default_cutaway": false,
@@ -31,19 +19,15 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "4024af6172fc0e592d28a0d3cdfb21d20350bbef24d8f6a15f14bb844d35cbea",
+      "sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
       "functions": [
         {
           "name": "shot_1_camera",
           "line": 13
         },
         {
-          "name": "shot_2_camera",
-          "line": 22
-        },
-        {
           "name": "seek",
-          "line": 31
+          "line": 22
         }
       ]
     }
@@ -51,7 +35,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "8f280149fc22bb867d5aa44c46e4da832a65266894474e971b7a09792926714f"
+      "sha256": "a72d015abbe95035a8fd74832581c5bca8eae8ffc4afb619f8115c29c0515ad4"
     }
   ]
 }

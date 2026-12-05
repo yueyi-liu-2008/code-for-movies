@@ -1,6 +1,6 @@
 {
   "schema": "project-page-case-prompts-v1",
-  "count": 15,
+  "count": 14,
   "items": [
     {
       "session": "Shot Cuts & Axis Continuity",
@@ -14,52 +14,42 @@
     },
     {
       "session": "Shot Cuts & Axis Continuity",
-      "case_id": "rain-corridor-cut",
+      "case_id": "kite-doorway-return",
       "display_name": "Shot_Transition_02",
-      "source_prompt": "16:9 cinematic realism at late-autumn dusk; warm desk-lamp light against cold blue rain light, with steady rainfall, soft footsteps, and delicate winding clicks; no dialogue or on-screen text. Small wood-floored clock repair shop. A continuous row of dark green wooden drawers runs below the window. The dark wood workbench stands by the window, with an ivory enamel-shaded desk lamp on top. A pale wooden tool board hangs beside the shop door, which opens directly onto the covered walkway. Covered walkway directly outside the repair shop door, with gray-blue stone slabs under the eaves and a square brick column along the open edge. A curtain of rain falls beyond the column. In a tight workbench close-up, 周宁 supports the base with her left hand and turns the winding key exactly two full revolutions with her right thumb and index finger. She releases the key and gently lowers the lid until it seats shut. Hard cut to a lateral tracking shot along the covered walkway. 周宁 walks briskly under the eaves with the closed box hugged to her chest. The camera slows with her as she stops beside the square brick column.",
-      "threejs_sha256": "388081d6851a390208e61a69e1b466b03e96655e49d18b99a7a2da28ad5cfb94",
+      "source_prompt": "Follow the proxy for placement, paths and framing. Keep the same soft coastal morning light, with worn wood, mottled plaster and matte paper. The Coral Swallow Kite has two tails, an old beige triangle on its own left tip and a small translucent ivory repair on its inner right wing. Keep the fine pale line attached from the Wooden Line Spool to the front bridle. Use quiet, natural gestures. 16:9, silent, with no dialogue, narration, subtitles or visible writing.",
+      "threejs_sha256": "83a199adceedc3abb6d8a81ee58429c2d8d48cc770289293e7c47b2c4ccc905c",
       "display_code_video_model": "output/Shot_Transition_02.mp4",
-      "display_code_video_model_sha256": "d1deafb8ba44ea13f47e38a0df427a77a34e98cfe7ce5f1ae6f961620fe6cf63",
+      "display_code_video_model_sha256": "7e77b6665866338b403fc883f1eee12781bb278e7edd366c1812311f0865eb05",
       "interactive_source": "Shot_Transition_02/"
     },
     {
       "session": "Shot Cuts & Axis Continuity",
-      "case_id": "kite-doorway-return",
+      "case_id": "kite-workbench-cut",
       "display_name": "Shot_Transition_03",
-      "source_prompt": "Follow the proxy for placement, paths and framing. Keep the same soft coastal morning light, with worn wood, mottled plaster and matte paper. The Coral Swallow Kite has two tails, an old beige triangle on its own left tip and a small translucent ivory repair on its inner right wing. Keep the fine pale line attached from the Wooden Line Spool to the front bridle. Use quiet, natural gestures. 16:9, silent, with no dialogue, narration, subtitles or visible writing.",
-      "threejs_sha256": "a044e988fa9d048c3e20622f500bdd9774435396ab42d2aba431cab337856633",
+      "source_prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
+      "threejs_sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
       "display_code_video_model": "output/Shot_Transition_03.mp4",
-      "display_code_video_model_sha256": "7e77b6665866338b403fc883f1eee12781bb278e7edd366c1812311f0865eb05",
+      "display_code_video_model_sha256": "220f78dd7cf7a7932c9354c2c0acd092b82a4cb6794b948637ec2b945b531d14",
       "interactive_source": "Shot_Transition_03/"
     },
     {
       "session": "Shot Cuts & Axis Continuity",
-      "case_id": "kite-workbench-cut",
+      "case_id": "rain-shop-return",
       "display_name": "Shot_Transition_04",
-      "source_prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
-      "threejs_sha256": "4a15628837c19966305622c1db35880434adfbbe2303f8f9b1d9e55c2522611e",
+      "source_prompt": "Photorealistic 16:9, late-autumn dusk, with no dialogue. Cut in from the west end of the covered walkway to Zhou Ning beside the same square brick pillar. She raises the closed music box to her ear, listens briefly, then turns toward the shop door. Hard cut at 2.00 seconds to just inside the door. Follow her with a gentle pan as she walks to the window-side workbench and sets the box down across from Old Xu. Preserve Zhou Ning's short swept dark hair and rolled-sleeve navy work shirt, Old Xu's swept white hair and burgundy apron, and the box's dark green enamel, gold fern, worn brass corners, clasp and projecting winding key. The box stays shut. Match the established brickwork, wet blue-gray paving and cool rain outdoors, and the pale tool board beside the door, dark green drawers under the window and ivory enamel lamp indoors. End on the box resting flat on the worn wood in warm lamplight, with cool blue dusk at the window.",
+      "threejs_sha256": "6c1045ec794f621b8356ecb9783a8c219b645ea154de00c19256451e2a04e9ad",
       "display_code_video_model": "output/Shot_Transition_04.mp4",
-      "display_code_video_model_sha256": "220f78dd7cf7a7932c9354c2c0acd092b82a4cb6794b948637ec2b945b531d14",
+      "display_code_video_model_sha256": "dbea42e2332cce0599fdcc1a360adcc63a371f17fbfa380823065950fd468285",
       "interactive_source": "Shot_Transition_04/"
     },
     {
-      "session": "Shot Cuts & Axis Continuity",
-      "case_id": "rain-shop-return",
-      "display_name": "Shot_Transition_05",
-      "source_prompt": "Photorealistic 16:9, late-autumn dusk, with no dialogue. Cut in from the west end of the covered walkway to Zhou Ning beside the same square brick pillar. She raises the closed music box to her ear, listens briefly, then turns toward the shop door. Hard cut at 2.00 seconds to just inside the door. Follow her with a gentle pan as she walks to the window-side workbench and sets the box down across from Old Xu. Preserve Zhou Ning's short swept dark hair and rolled-sleeve navy work shirt, Old Xu's swept white hair and burgundy apron, and the box's dark green enamel, gold fern, worn brass corners, clasp and projecting winding key. The box stays shut. Match the established brickwork, wet blue-gray paving and cool rain outdoors, and the pale tool board beside the door, dark green drawers under the window and ivory enamel lamp indoors. End on the box resting flat on the worn wood in warm lamplight, with cool blue dusk at the window.",
-      "threejs_sha256": "9691acf4df72e216a85ff9603fd315dec049b0fa0b43bd979a7d96e7925325ed",
-      "display_code_video_model": "output/Shot_Transition_05.mp4",
-      "display_code_video_model_sha256": "dbea42e2332cce0599fdcc1a360adcc63a371f17fbfa380823065950fd468285",
-      "interactive_source": "Shot_Transition_05/"
-    },
-    {
       "session": "Occlusion & Subject Identity",
-      "case_id": "a5-oven-turn",
+      "case_id": "rain-corridor-cut",
       "display_name": "Occlusion_Identity_01",
-      "source_prompt": "Naturalistic 16:9 live-action cinematography with warm golden morning sunlight slanting through airborne flour dust and white oven steam, rich brick and linen textures, shallow depth of field, and ambient hearth crackle, soft fabric rustle, and crisp paper crinkles. Early morning bakery back kitchen with an arched brick baking oven glowing along the rear wall, a flour-dusted heavy wooden workbench positioned adjacent to the oven with cooling wire racks and stacked paper bags, shelves of proofing baskets along the side wall, and a high frosted window casting warm morning light across the space Static rear three-quarter medium shot behind Shen Li as she faces the brick oven, her cream apron's back double-loop bow (left loop over right loop), the small mole behind her left ear on screen-left, and the long-handled wooden bread peel gripped in her right hand all clearly visible. From 1.40s to 2.20s she leans forward to slide the peel deep into the oven mouth, her head and upper body completely occluded by the brick arch and billowing white steam. At 2.20s she withdraws from the steam with the steaming freshly baked bread loaf on the peel and turns 180 degrees to face the camera by 3.00s: the mole behind her left ear now appears on screen-right, the back bow knot is hidden behind her, her apron shoulder straps stay straight and uncrossed, the white flour smudge sits on her left front panel on screen-right, and the peel remains held in her right hand to screen-left. Hard cut at 3.00s to a steady front medium close-up at the wooden workbench as Shen Li opens the brown kraft paper bag with her left hand and gently guides the steaming freshly baked bread loaf inside with her right hand, then lightly creases the top of the bag while steam curls upward. Throughout 3.00s to 8.00s her apron shoulder straps remain uncrossed, the exact same white flour smudge stays fixed on her left front apron panel on screen-right, and the mole behind her left ear stays on screen-right when her head angles slightly, ending with her hands resting softly on the packed paper bag.",
-      "threejs_sha256": "afea2b83ab66a100ece474799aedb6f3bf78da506a4e64bd347564d9607c4c5c",
+      "source_prompt": "16:9 cinematic realism at late-autumn dusk; warm desk-lamp light against cold blue rain light, with steady rainfall, soft footsteps, and delicate winding clicks; no dialogue or on-screen text. Small wood-floored clock repair shop. A continuous row of dark green wooden drawers runs below the window. The dark wood workbench stands by the window, with an ivory enamel-shaded desk lamp on top. A pale wooden tool board hangs beside the shop door, which opens directly onto the covered walkway. Covered walkway directly outside the repair shop door, with gray-blue stone slabs under the eaves and a square brick column along the open edge. A curtain of rain falls beyond the column. In a tight workbench close-up, 周宁 supports the base with her left hand and turns the winding key exactly two full revolutions with her right thumb and index finger. She releases the key and gently lowers the lid until it seats shut. Hard cut to a lateral tracking shot along the covered walkway. 周宁 walks briskly under the eaves with the closed box hugged to her chest. The camera slows with her as she stops beside the square brick column.",
+      "threejs_sha256": "875ad50da2a4625e6e64560e2735eebde558bf5483d613b07663668f7faaf468",
       "display_code_video_model": "output/Occlusion_Identity_01.mp4",
-      "display_code_video_model_sha256": "ab77451a793e82e1ecebc634617c9b1b7e1cff7fcec61e66f87a91f45ebb3ca6",
+      "display_code_video_model_sha256": "d1deafb8ba44ea13f47e38a0df427a77a34e98cfe7ce5f1ae6f961620fe6cf63",
       "interactive_source": "Occlusion_Identity_01/"
     },
     {
@@ -93,17 +83,7 @@
       "interactive_source": "Occlusion_Identity_04/"
     },
     {
-      "session": "Occlusion & Subject Identity",
-      "case_id": "c2-threshold",
-      "display_name": "Occlusion_Identity_05",
-      "source_prompt": "16:9 naturalistic coastal daylight cinema; cool shaded workshop interior opening onto bright seaside sunlight, weathered wood, peeling limewash and brick textures, quiet interior ambiance transitioning to gentle sea breeze and distant surf. Open coastal courtyard directly connected to the old workshop at the shared wooden back door and gray stone threshold; the door opens outward to the right toward the same peeling whitewashed porch pillar standing under the eaves on the right, a wooden bench sits flush against the left courtyard wall, and a low weathered brick wall runs straight ahead overlooking the wide open sea and sky. Steady side-angle courtyard camera looking obliquely forward past the doorway toward the low brick wall and wide open sea and sky, with the same peeling whitewashed porch pillar on the right edge of frame, the wooden bench along the left courtyard wall, the same gray stone threshold directly behind the woman's feet, and the same back door standing open outward to the right in the matching direction. Still carrying the small wooden box, the woman finishes clearing the threshold, takes a few unhurried steps into the sunlit courtyard, and pauses facing the low brick wall and open sea.",
-      "threejs_sha256": "361fbf3e6e131df768056553ba4a99ad2c12c13d74a021d9323a1e1ae2b2708d",
-      "display_code_video_model": "output/Occlusion_Identity_05.mp4",
-      "display_code_video_model_sha256": "d6419bafa962367cb702b8cca2e20adcf4e5af13e29e278fa634909c88ca0f6c",
-      "interactive_source": "Occlusion_Identity_05/"
-    },
-    {
-      "session": "Persistent 3D World & Time Span",
+      "session": "Persistent 3D World & Vehicle Orbit",
       "case_id": "rally-photo-refit",
       "display_name": "World_Structure_01",
       "source_prompt": "Documentary footage of the same rally car moving along the gravel course. In one continuous shot follow the white guide from a front three-quarter view past the side profile to a rear three-quarter view. Keep the body proportions, wheels, direction of travel and road position consistent.",
@@ -113,44 +93,54 @@
       "interactive_source": "World_Structure_01/"
     },
     {
-      "session": "Persistent 3D World & Time Span",
-      "case_id": "d4-house-decades",
+      "session": "Persistent 3D World & Vehicle Orbit",
+      "case_id": "kite-workshop-world",
       "display_name": "World_Structure_02",
-      "source_prompt": "16:9 photorealistic architectural time-passage study, locked-off eye-level tripod shot, natural soft daylight with drifting cloud light, ambient breeze through sycamore leaves and quiet street atmosphere. Front exterior of a two-story brick-and-timber townhouse facing a narrow paved street: spotless whitewashed lime-plaster walls, dark pitched tiled roof eaves, centered ground-floor wooden doorway with lintel, symmetrical newly painted ochre-red wooden-framed windows on both stories including a second-floor right window, and a slender straight young sycamore tree planted in front of the house just left of the entrance. Hard cut ten years later from the exact same locked-off camera position; full steel scaffolding surrounds the aged townhouse with green safety netting rippling faintly across the entire first floor, while the Blue-and-white house plaque hangs temporarily wired to the scaffolding's front edge at the exact same height as the doorway lintel and the mature sycamore's leaves rustle beside the upper poles and eaves, holding steady to the end.",
-      "threejs_sha256": "4024af6172fc0e592d28a0d3cdfb21d20350bbef24d8f6a15f14bb844d35cbea",
+      "source_prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
+      "threejs_sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
       "display_code_video_model": "output/World_Structure_02.mp4",
-      "display_code_video_model_sha256": "ff3a4c90bd22e0e9fb85b4b87ee166a27e7c48d088400b916d3f1cd82e87a0d6",
+      "display_code_video_model_sha256": "0b5ad900568beb9edf21ebc595b225a2a2f1619ae8bac8535c40eb350237ab0f",
       "interactive_source": "World_Structure_02/"
     },
     {
-      "session": "Persistent 3D World & Time Span",
-      "case_id": "c5-seasons",
+      "session": "Persistent 3D World & Vehicle Orbit",
+      "case_id": "c2-threshold",
       "display_name": "World_Structure_03",
-      "source_prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
-      "threejs_sha256": "1d3d7ad7e83143e8db5f8a0b9372fdf2dc42ce8026e68897d633aa7bd1a21e96",
+      "source_prompt": "16:9 naturalistic coastal daylight cinema; cool shaded workshop interior opening onto bright seaside sunlight, weathered wood, peeling limewash and brick textures, quiet interior ambiance transitioning to gentle sea breeze and distant surf. Open coastal courtyard directly connected to the old workshop at the shared wooden back door and gray stone threshold; the door opens outward to the right toward the same peeling whitewashed porch pillar standing under the eaves on the right, a wooden bench sits flush against the left courtyard wall, and a low weathered brick wall runs straight ahead overlooking the wide open sea and sky. Steady side-angle courtyard camera looking obliquely forward past the doorway toward the low brick wall and wide open sea and sky, with the same peeling whitewashed porch pillar on the right edge of frame, the wooden bench along the left courtyard wall, the same gray stone threshold directly behind the woman's feet, and the same back door standing open outward to the right in the matching direction. Still carrying the small wooden box, the woman finishes clearing the threshold, takes a few unhurried steps into the sunlit courtyard, and pauses facing the low brick wall and open sea.",
+      "threejs_sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
       "display_code_video_model": "output/World_Structure_03.mp4",
-      "display_code_video_model_sha256": "e6075e7b602d160876e2ffe05d1eda0c8308069c5d918409c31b97dd157dd35c",
+      "display_code_video_model_sha256": "d6419bafa962367cb702b8cca2e20adcf4e5af13e29e278fa634909c88ca0f6c",
       "interactive_source": "World_Structure_03/"
     },
     {
-      "session": "Persistent 3D World & Time Span",
-      "case_id": "c4-day-night",
-      "display_name": "World_Structure_04",
-      "source_prompt": "Photorealistic 16:9 locked-off architectural study shifting from cool overcast daytime drizzle with wet-stone speculars and soft rain patter to still post-rain night illuminated by warm streetlamp glow, crisp puddle reflections, and quiet night ambience. Small weathered grey stone footbridge extending forward from the foreground across a narrow canal, paved with large rectangular stone slabs running sequentially from the near edge; the third stone slab has a distinct chipped corner along the right edge of the bridge deck. Along the waterside embankment, a row of dark-painted metal streetlamp posts lines the bank with the third lamp post prominent beside the bridge approach, bearing a clear patch of chipped, peeling paint on the upper-middle section of its shaft. Immediately beside the third lamp post stands a mature weeping willow tree whose long leafy branches droop downward to the right over the embankment and water. Shallow rain puddles pool across the stone embankment and bridge deck below the lamp post. Hard cut to the exact same locked-off camera position, framing, and unchanged bridge and willow orientation at night after the rain has stopped. The third streetlamp is now switched on, casting warm amber light downward onto the dark damp stone; still puddles on the wet ground and deck reflect the lit lamp post clearly, while the same chipped corner on the right edge of the third stone slab, the same upper-middle peeling paint on the lamp shaft, and the right-drooping willow branches remain fixed in identical positions as the quiet post-rain night holds steadily to the end.",
-      "threejs_sha256": "b757e555829e16c8a14c998fd985f526b1bf23da1931f6a270c5d342ddd2282f",
-      "display_code_video_model": "output/World_Structure_04.mp4",
-      "display_code_video_model_sha256": "957c823f0cca38005ff5ceea330a266ee7b985a5facd7c399a623ad076a3a469",
-      "interactive_source": "World_Structure_04/"
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "c5-seasons",
+      "display_name": "Time_Span_01",
+      "source_prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
+      "threejs_sha256": "f03dc94ae662006000a9f90489ec867ec06cde77ab1125bfabe926edeae5f2d2",
+      "display_code_video_model": "output/Time_Span_01.mp4",
+      "display_code_video_model_sha256": "59327eac396f94a2f2271e27478bef870508794e09ee0af7d85eeefeec857ab6",
+      "interactive_source": "Time_Span_01/"
     },
     {
-      "session": "Persistent 3D World & Time Span",
-      "case_id": "kite-workshop-world",
-      "display_name": "World_Structure_05",
-      "source_prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
-      "threejs_sha256": "742479eb4d66411552ccc27bbf3f11c51d8c9735f0c1dc87e3ad104ceb6b0ede",
-      "display_code_video_model": "output/World_Structure_05.mp4",
-      "display_code_video_model_sha256": "0b5ad900568beb9edf21ebc595b225a2a2f1619ae8bac8535c40eb350237ab0f",
-      "interactive_source": "World_Structure_05/"
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "d4-house-decades",
+      "display_name": "Time_Span_02",
+      "source_prompt": "16:9 photorealistic architectural time-passage study, locked-off eye-level tripod shot, natural soft daylight with drifting cloud light, ambient breeze through sycamore leaves and quiet street atmosphere. Front exterior of a two-story brick-and-timber townhouse facing a narrow paved street: spotless whitewashed lime-plaster walls, dark pitched tiled roof eaves, centered ground-floor wooden doorway with lintel, symmetrical newly painted ochre-red wooden-framed windows on both stories including a second-floor right window, and a slender straight young sycamore tree planted in front of the house just left of the entrance. Hard cut ten years later from the exact same locked-off camera position; full steel scaffolding surrounds the aged townhouse with green safety netting rippling faintly across the entire first floor, while the Blue-and-white house plaque hangs temporarily wired to the scaffolding's front edge at the exact same height as the doorway lintel and the mature sycamore's leaves rustle beside the upper poles and eaves, holding steady to the end.",
+      "threejs_sha256": "d8c7605931d86c7419a3219d720fb182d80c2d50b95f2f10bcddcf2052a8d06a",
+      "display_code_video_model": "output/Time_Span_02.mp4",
+      "display_code_video_model_sha256": "ff3a4c90bd22e0e9fb85b4b87ee166a27e7c48d088400b916d3f1cd82e87a0d6",
+      "interactive_source": "Time_Span_02/"
+    },
+    {
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "c4-day-night",
+      "display_name": "Time_Span_03",
+      "source_prompt": "Photorealistic 16:9 locked-off architectural study shifting from cool overcast daytime drizzle with wet-stone speculars and soft rain patter to still post-rain night illuminated by warm streetlamp glow, crisp puddle reflections, and quiet night ambience. Small weathered grey stone footbridge extending forward from the foreground across a narrow canal, paved with large rectangular stone slabs running sequentially from the near edge; the third stone slab has a distinct chipped corner along the right edge of the bridge deck. Along the waterside embankment, a row of dark-painted metal streetlamp posts lines the bank with the third lamp post prominent beside the bridge approach, bearing a clear patch of chipped, peeling paint on the upper-middle section of its shaft. Immediately beside the third lamp post stands a mature weeping willow tree whose long leafy branches droop downward to the right over the embankment and water. Shallow rain puddles pool across the stone embankment and bridge deck below the lamp post. Hard cut to the exact same locked-off camera position, framing, and unchanged bridge and willow orientation at night after the rain has stopped. The third streetlamp is now switched on, casting warm amber light downward onto the dark damp stone; still puddles on the wet ground and deck reflect the lit lamp post clearly, while the same chipped corner on the right edge of the third stone slab, the same upper-middle peeling paint on the lamp shaft, and the right-drooping willow branches remain fixed in identical positions as the quiet post-rain night holds steadily to the end.",
+      "threejs_sha256": "6a54805b6b21c69d8b72921b39adbef46853030745c0a95a87e31e915bbd0434",
+      "display_code_video_model": "output/Time_Span_03.mp4",
+      "display_code_video_model_sha256": "957c823f0cca38005ff5ceea330a266ee7b985a5facd7c399a623ad076a3a469",
+      "interactive_source": "Time_Span_03/"
     }
   ]
 }

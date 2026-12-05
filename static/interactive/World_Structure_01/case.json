@@ -1,6 +1,6 @@
 {
   "case_id": "rally-photo-refit",
-  "session": "Persistent 3D World & Time Span",
+  "session": "Persistent 3D World & Vehicle Orbit",
   "prompt": "Documentary footage of the same rally car moving along the gravel course. In one continuous shot follow the white guide from a front three-quarter view past the side profile to a rear three-quarter view. Keep the body proportions, wheels, direction of travel and road position consistent.",
   "fps": 24.0,
   "frames": 144,

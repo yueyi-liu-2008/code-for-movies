@@ -1,21 +1,17 @@
 {
-  "case_id": "c5-seasons",
-  "session": "Persistent 3D World & Time Span",
-  "prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
+  "case_id": "c2-threshold",
+  "session": "Persistent 3D World & Vehicle Orbit",
+  "prompt": "16:9 naturalistic coastal daylight cinema; cool shaded workshop interior opening onto bright seaside sunlight, weathered wood, peeling limewash and brick textures, quiet interior ambiance transitioning to gentle sea breeze and distant surf. Open coastal courtyard directly connected to the old workshop at the shared wooden back door and gray stone threshold; the door opens outward to the right toward the same peeling whitewashed porch pillar standing under the eaves on the right, a wooden bench sits flush against the left courtyard wall, and a low weathered brick wall runs straight ahead overlooking the wide open sea and sky. Steady side-angle courtyard camera looking obliquely forward past the doorway toward the low brick wall and wide open sea and sky, with the same peeling whitewashed porch pillar on the right edge of frame, the wooden bench along the left courtyard wall, the same gray stone threshold directly behind the woman's feet, and the same back door standing open outward to the right in the matching direction. Still carrying the small wooden box, the woman finishes clearing the threshold, takes a few unhurried steps into the sunlit courtyard, and pauses facing the low brick wall and open sea.",
   "fps": 24.0,
-  "frames": 192,
+  "frames": 120,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "1d3d7ad7e83143e8db5f8a0b9372fdf2dc42ce8026e68897d633aa7bd1a21e96",
+  "threejs_sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Autumn leaves & open kiosk",
+      "name": "Threshold passage",
       "frame": 0
-    },
-    {
-      "name": "Cut · Winter snow & closed shutter (f96)",
-      "frame": 96
     }
   ],
   "default_cutaway": false,
@@ -23,19 +19,15 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "1d3d7ad7e83143e8db5f8a0b9372fdf2dc42ce8026e68897d633aa7bd1a21e96",
+      "sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
       "functions": [
         {
           "name": "shot_1_camera",
           "line": 13
         },
         {
-          "name": "shot_2_camera",
-          "line": 22
-        },
-        {
           "name": "seek",
-          "line": 31
+          "line": 22
         }
       ]
     }
@@ -43,7 +35,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "03c988a38c6fa8ffb85b33d2fdaea44d25f1ca5242d9760280520d19cbaa7e8c"
+      "sha256": "a199884673c108f05ea14a2d03cbd186382950d4dc8cf0c0f62d80dc05cc9c44"
     }
   ]
 }

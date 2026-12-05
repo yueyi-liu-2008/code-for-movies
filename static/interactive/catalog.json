@@ -1,5 +1,5 @@
 {
-  "count": 15,
+  "count": 14,
   "cases": [
     {
       "case_id": "ferry-v9-cut",
@@ -7,27 +7,22 @@
       "display_name": "Shot_Transition_01"
     },
     {
-      "case_id": "rain-corridor-cut",
+      "case_id": "kite-doorway-return",
       "session": "Shot Cuts & Axis Continuity",
       "display_name": "Shot_Transition_02"
     },
     {
-      "case_id": "kite-doorway-return",
+      "case_id": "kite-workbench-cut",
       "session": "Shot Cuts & Axis Continuity",
       "display_name": "Shot_Transition_03"
     },
     {
-      "case_id": "kite-workbench-cut",
+      "case_id": "rain-shop-return",
       "session": "Shot Cuts & Axis Continuity",
       "display_name": "Shot_Transition_04"
     },
     {
-      "case_id": "rain-shop-return",
-      "session": "Shot Cuts & Axis Continuity",
-      "display_name": "Shot_Transition_05"
-    },
-    {
-      "case_id": "a5-oven-turn",
+      "case_id": "rain-corridor-cut",
       "session": "Occlusion & Subject Identity",
       "display_name": "Occlusion_Identity_01"
     },
@@ -47,34 +42,34 @@
       "display_name": "Occlusion_Identity_04"
     },
     {
-      "case_id": "c2-threshold",
-      "session": "Occlusion & Subject Identity",
-      "display_name": "Occlusion_Identity_05"
-    },
-    {
       "case_id": "rally-photo-refit",
-      "session": "Persistent 3D World & Time Span",
+      "session": "Persistent 3D World & Vehicle Orbit",
       "display_name": "World_Structure_01"
     },
     {
-      "case_id": "d4-house-decades",
-      "session": "Persistent 3D World & Time Span",
+      "case_id": "kite-workshop-world",
+      "session": "Persistent 3D World & Vehicle Orbit",
       "display_name": "World_Structure_02"
     },
     {
-      "case_id": "c5-seasons",
-      "session": "Persistent 3D World & Time Span",
+      "case_id": "c2-threshold",
+      "session": "Persistent 3D World & Vehicle Orbit",
       "display_name": "World_Structure_03"
     },
     {
-      "case_id": "c4-day-night",
-      "session": "Persistent 3D World & Time Span",
-      "display_name": "World_Structure_04"
+      "case_id": "c5-seasons",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_01"
     },
     {
-      "case_id": "kite-workshop-world",
-      "session": "Persistent 3D World & Time Span",
-      "display_name": "World_Structure_05"
+      "case_id": "d4-house-decades",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_02"
+    },
+    {
+      "case_id": "c4-day-night",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_03"
     }
   ]
 }

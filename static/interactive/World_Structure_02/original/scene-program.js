@@ -2,213 +2,257 @@
 import { mountWhiteModelRuntime } from '../../vendors/code-for-movies/runtime-driver.js';
 
 export const FPS = 24;
-export const FRAMES = 192;
+export const FRAMES = 288;
 
 export const IDENTITY_COLORS = {
-  "house_plaque": "#e03460"
+  "packing-scissors": "#338bed",
+  "lin-lan": "#2449FF",
+  "xiao-man": "#FFA600",
+  "swallow-kite": "#FF315C",
+  "wooden-spool": "#00C753",
+  "ivory-repair-patch": "#30b771"
 };
 
 export const WORLD_SCENES = [
   {
-    "id": "townhouse_facade",
+    "id": "workshop",
+    "kind": "scene"
+  },
+  {
+    "id": "courtyard",
     "kind": "scene"
   }
 ];
 
 export const WORLD_ENTITIES = [
   {
-    "id": "townhouse_main",
+    "id": "workshop-shell",
     "kind": "architecture",
-    "scene_id": "townhouse_facade",
+    "scene_id": "workshop",
     "position": [
-      0.0,
-      0.0,
-      -2.6
+      0,
+      0,
+      0
     ],
-    "parts": 46
+    "parts": 11
   },
   {
-    "id": "front_doorway",
+    "id": "workshop-window",
     "kind": "architecture",
-    "scene_id": "townhouse_facade",
+    "scene_id": "workshop",
     "position": [
-      0.0,
-      0.0,
-      0.0
+      -2.3,
+      1.28,
+      -0.875
+    ],
+    "parts": 7
+  },
+  {
+    "id": "workshop-entry",
+    "kind": "architecture",
+    "scene_id": "workshop",
+    "position": [
+      1.4,
+      0,
+      -3
+    ],
+    "parts": 8
+  },
+  {
+    "id": "porch-column",
+    "kind": "architecture",
+    "scene_id": "workshop",
+    "position": [
+      1.75,
+      -0.06,
+      -4.45
+    ],
+    "parts": 3
+  },
+  {
+    "id": "workbench",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -1.83,
+      0,
+      -0.72
+    ],
+    "parts": 7
+  },
+  {
+    "id": "wall-kite-hook",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -0.67,
+      2.06,
+      -2.88
+    ],
+    "parts": 3
+  },
+  {
+    "id": "chair-window",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -1.28,
+      0,
+      0.73
+    ],
+    "parts": 8
+  },
+  {
+    "id": "chair-carton",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -0.8,
+      0,
+      -2.29
+    ],
+    "parts": 8
+  },
+  {
+    "id": "packing-carton",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -0.76,
+      0,
+      -1.41
+    ],
+    "parts": 6
+  },
+  {
+    "id": "carton-kite",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -0.73,
+      0.28,
+      -1.17
+    ],
+    "parts": 6
+  },
+  {
+    "id": "packing-scissors",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -0.71,
+      0.032,
+      -1.18
+    ],
+    "parts": 4
+  },
+  {
+    "id": "bench-supplies",
+    "kind": "prop",
+    "scene_id": "workshop",
+    "position": [
+      -1.85,
+      0.86,
+      -0.82
+    ],
+    "parts": 8
+  },
+  {
+    "id": "lin-lan",
+    "kind": "person",
+    "scene_id": "workshop",
+    "position": [
+      -1.09,
+      0,
+      -0.48
     ],
     "parts": 15
   },
   {
-    "id": "house_plaque",
-    "kind": "prop",
-    "scene_id": "townhouse_facade",
+    "id": "xiao-man",
+    "kind": "person",
+    "scene_id": "workshop",
     "position": [
+      -1.08,
       0,
-      2.15,
-      1.19
-    ],
-    "parts": 3
-  },
-  {
-    "id": "window_lower_left",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      -2.6,
-      1.0,
-      0.0
+      -1.82
     ],
     "parts": 14
   },
   {
-    "id": "window_lower_right",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      2.6,
-      1.0,
-      0.0
-    ],
-    "parts": 14
-  },
-  {
-    "id": "window_upper_left",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      -2.6,
-      3.55,
-      0.0
-    ],
-    "parts": 14
-  },
-  {
-    "id": "window_upper_right",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      2.6,
-      3.55,
-      0.0
-    ],
-    "parts": 14
-  },
-  {
-    "id": "street_tree",
+    "id": "swallow-kite",
     "kind": "prop",
-    "scene_id": "townhouse_facade",
+    "scene_id": "workshop",
     "position": [
       -1.35,
-      0.0,
-      0.55
+      1.24,
+      -1.5
     ],
-    "parts": 21
+    "parts": 12
   },
   {
-    "id": "sidewalk_apron",
+    "id": "wooden-spool",
     "kind": "prop",
-    "scene_id": "townhouse_facade",
+    "scene_id": "workshop",
     "position": [
-      0.0,
-      0.0,
-      0.45
+      -1.19,
+      0.94,
+      -0.73
+    ],
+    "parts": 4
+  },
+  {
+    "id": "courtyard-paving-and-walls",
+    "kind": "architecture",
+    "scene_id": "courtyard",
+    "position": [
+      0,
+      -0.06,
+      -3.1
+    ],
+    "parts": 4
+  },
+  {
+    "id": "courtyard-bench",
+    "kind": "prop",
+    "scene_id": "courtyard",
+    "position": [
+      -1.96,
+      -0.06,
+      -5.0
     ],
     "parts": 3
   },
   {
-    "id": "neighbor_left",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
+    "id": "ivory-repair-patch",
+    "kind": "prop",
+    "scene_id": "workshop",
     "position": [
-      -8.8,
-      0.0,
-      -1.2
+      -1.161,
+      1.219,
+      -1.495
     ],
-    "parts": 33
+    "parts": 2
   },
   {
-    "id": "neighbor_right",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
+    "id": "repair-paste-brush",
+    "kind": "prop",
+    "scene_id": "workshop",
     "position": [
-      8.8,
-      0.0,
-      -0.8
+      -1.54,
+      0.86,
+      -1.46
     ],
-    "parts": 33
-  },
-  {
-    "id": "townhouse_facade_shell",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      0.0,
-      0.0,
-      1.0
-    ],
-    "parts": 16
-  },
-  {
-    "id": "mature_sycamore",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      -1.4,
-      0.0,
-      1.2
-    ],
-    "parts": 33
-  },
-  {
-    "id": "weathered_facade_blue_pane",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      2.6,
-      3.55,
-      0.0
-    ],
-    "parts": 18
-  },
-  {
-    "id": "facade_scaffolding",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      0.0,
-      0.0,
-      0.65
-    ],
-    "parts": 68
-  },
-  {
-    "id": "first_floor_green_net",
-    "kind": "architecture",
-    "scene_id": "townhouse_facade",
-    "position": [
-      0.0,
-      0.05,
-      1.14
-    ],
-    "parts": 13
+    "parts": 3
   }
 ];
 
 export function shot_1_camera(frame) {
-  // Scene: townhouse_facade | Frames: [0..95]
-  // Hard cut twenty years later from the exact same locked-off camera position; the walls are yellowed with rainwater stains
-  const startCamera = {"frame": 0, "position": [0, 2, 8.8], "target": [0, 2.9, 0], "fov": 50};
-  const endCamera = {"frame": 0, "position": [0, 2, 8.8], "target": [0, 2.9, 0], "fov": 50};
-  const tracked = ["house_plaque"];
-  return { startCamera, endCamera, tracked };
-}
-
-export function shot_2_camera(frame) {
-  // Scene: townhouse_facade | Frames: [96..191]
-  // Hard cut ten years later from the exact same locked-off camera position; full steel scaffolding surrounds the aged townh
-  const startCamera = {"frame": 96, "position": [0.10742251314249843, 1.8577360072970723, 9.467795591886649], "target": [-0.030118720154161366, 2.679754768401298, 1.1637085782311516], "fov": 44.597};
-  const endCamera = {"frame": 96, "position": [0.10742251314249843, 1.8577360072970723, 9.467795591886649], "target": [-0.030118720154161366, 2.679754768401298, 1.1637085782311516], "fov": 44.597};
-  const tracked = ["house_plaque"];
+  // Scene: workshop | Frames: [0..287]
+  // Hold the medium-wide window-side view for all 12 seconds. Lin Lan stows the closed scissors by 2.5 s and pays out line b
+  const startCamera = {"frame": 0, "position": [-2.04, 1.96, 1.28], "target": [-0.57, 1.15, -1.48], "fov": 37};
+  const endCamera = {"frame": 0, "position": [-2.04, 1.96, 1.28], "target": [-0.57, 1.15, -1.48], "fov": 37};
+  const tracked = ["lin-lan", "xiao-man", "swallow-kite", "wooden-spool", "packing-scissors", "ivory-repair-patch"];
   return { startCamera, endCamera, tracked };
 }
 

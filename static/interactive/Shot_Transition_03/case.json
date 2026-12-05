@@ -1,21 +1,21 @@
 {
-  "case_id": "kite-doorway-return",
+  "case_id": "kite-workbench-cut",
   "session": "Shot Cuts & Axis Continuity",
-  "prompt": "Follow the proxy for placement, paths and framing. Keep the same soft coastal morning light, with worn wood, mottled plaster and matte paper. The Coral Swallow Kite has two tails, an old beige triangle on its own left tip and a small translucent ivory repair on its inner right wing. Keep the fine pale line attached from the Wooden Line Spool to the front bridle. Use quiet, natural gestures. 16:9, silent, with no dialogue, narration, subtitles or visible writing.",
+  "prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
   "fps": 24.0,
   "frames": 288,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "a044e988fa9d048c3e20622f500bdd9774435396ab42d2aba431cab337856633",
+  "threejs_sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Seaside pergola kite catch",
+      "name": "Shot 1 · Wide workshop table",
       "frame": 0
     },
     {
-      "name": "Cut · Interior doorway return (f168)",
-      "frame": 168
+      "name": "Cut · Tabletop close-up (f144)",
+      "frame": 144
     }
   ],
   "default_cutaway": false,
@@ -23,7 +23,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "a044e988fa9d048c3e20622f500bdd9774435396ab42d2aba431cab337856633",
+      "sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -43,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "772f4435e75ca2edfd2bedef92cdeefe075e06914ea748410dbfb3d9a4128914"
+      "sha256": "eab324f3d47ce966a98e88edf0489dd43c8ee485e4fa30f6e5057752e34ff844"
     }
   ]
 }
