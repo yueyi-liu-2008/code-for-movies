@@ -1,0 +1,47 @@
+{
+  "shot-transitions|ferry-v9-cut||": {
+    "src": "static/images/first-frames-native/Shot_Transition_01.webp"
+  },
+  "shot-transitions|rain-corridor-cut||": {
+    "src": "static/images/first-frames-native/Shot_Transition_02.webp"
+  },
+  "shot-transitions|kite-doorway-return||": {
+    "src": "static/images/first-frames-native/Shot_Transition_03.webp"
+  },
+  "shot-transitions|kite-workbench-cut||": {
+    "src": "static/images/first-frames-native/Shot_Transition_04.webp"
+  },
+  "shot-transitions|rain-shop-return||": {
+    "src": "static/images/first-frames-native/Shot_Transition_05.webp"
+  },
+  "occlusion-consistency|a5-oven-turn||": {
+    "src": "static/images/first-frames-native/Occlusion_Identity_01.webp"
+  },
+  "occlusion-consistency|e2-vestibule-cut||": {
+    "src": "static/images/first-frames-native/Occlusion_Identity_02.webp"
+  },
+  "occlusion-consistency|rain-colonnade-cut||": {
+    "src": "static/images/first-frames-native/Occlusion_Identity_03.webp"
+  },
+  "occlusion-consistency|rain-watch-opening||": {
+    "src": "static/images/first-frames-native/Occlusion_Identity_04.webp"
+  },
+  "occlusion-consistency|c2-threshold||": {
+    "src": "static/images/first-frames-native/Occlusion_Identity_05.webp"
+  },
+  "world-structure|rally-photo-refit||": {
+    "src": "static/images/first-frames-native/World_Structure_01.webp"
+  },
+  "world-structure|d4-house-decades||": {
+    "src": "static/images/first-frames-native/World_Structure_02.webp"
+  },
+  "world-structure|c5-seasons||": {
+    "src": "static/images/first-frames-native/World_Structure_03.webp"
+  },
+  "world-structure|c4-day-night||": {
+    "src": "static/images/first-frames-native/World_Structure_04.webp"
+  },
+  "world-structure|kite-workshop-world||": {
+    "src": "static/images/first-frames-native/World_Structure_05.webp"
+  }
+}

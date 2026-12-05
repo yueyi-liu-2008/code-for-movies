@@ -1,0 +1,49 @@
+{
+  "case_id": "rain-watch-opening",
+  "session": "Occlusion & Subject Identity",
+  "prompt": "",
+  "fps": 24.0,
+  "frames": 158,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "64ae1e80d29017acd247d4a64767c0536ff8f5159e92d84347f971231eef9e06",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Workbench facing watchmaker",
+      "frame": 0
+    },
+    {
+      "name": "Cut · Overhead fern music box OTS (f62)",
+      "frame": 62
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "64ae1e80d29017acd247d4a64767c0536ff8f5159e92d84347f971231eef9e06",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "4bb34d804bb363a09d7694432d53cd5d43603637cb2609afb13d156135120e00"
+    }
+  ]
+}

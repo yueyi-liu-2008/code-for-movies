@@ -1,0 +1,41 @@
+{
+  "case_id": "kite-workshop-world",
+  "session": "Persistent 3D World & Time Span",
+  "prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
+  "fps": 24.0,
+  "frames": 288,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "742479eb4d66411552ccc27bbf3f11c51d8c9735f0c1dc87e3ad104ceb6b0ede",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Workshop continuous orbit",
+      "frame": 0
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "742479eb4d66411552ccc27bbf3f11c51d8c9735f0c1dc87e3ad104ceb6b0ede",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "seek",
+          "line": 22
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "a72d015abbe95035a8fd74832581c5bca8eae8ffc4afb619f8115c29c0515ad4"
+    }
+  ]
+}

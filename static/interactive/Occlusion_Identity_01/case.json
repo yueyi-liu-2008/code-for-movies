@@ -1,0 +1,49 @@
+{
+  "case_id": "a5-oven-turn",
+  "session": "Occlusion & Subject Identity",
+  "prompt": "Naturalistic 16:9 live-action cinematography with warm golden morning sunlight slanting through airborne flour dust and white oven steam, rich brick and linen textures, shallow depth of field, and ambient hearth crackle, soft fabric rustle, and crisp paper crinkles. Early morning bakery back kitchen with an arched brick baking oven glowing along the rear wall, a flour-dusted heavy wooden workbench positioned adjacent to the oven with cooling wire racks and stacked paper bags, shelves of proofing baskets along the side wall, and a high frosted window casting warm morning light across the space Static rear three-quarter medium shot behind Shen Li as she faces the brick oven, her cream apron's back double-loop bow (left loop over right loop), the small mole behind her left ear on screen-left, and the long-handled wooden bread peel gripped in her right hand all clearly visible. From 1.40s to 2.20s she leans forward to slide the peel deep into the oven mouth, her head and upper body completely occluded by the brick arch and billowing white steam. At 2.20s she withdraws from the steam with the steaming freshly baked bread loaf on the peel and turns 180 degrees to face the camera by 3.00s: the mole behind her left ear now appears on screen-right, the back bow knot is hidden behind her, her apron shoulder straps stay straight and uncrossed, the white flour smudge sits on her left front panel on screen-right, and the peel remains held in her right hand to screen-left. Hard cut at 3.00s to a steady front medium close-up at the wooden workbench as Shen Li opens the brown kraft paper bag with her left hand and gently guides the steaming freshly baked bread loaf inside with her right hand, then lightly creases the top of the bag while steam curls upward. Throughout 3.00s to 8.00s her apron shoulder straps remain uncrossed, the exact same white flour smudge stays fixed on her left front apron panel on screen-right, and the mole behind her left ear stays on screen-right when her head angles slightly, ending with her hands resting softly on the packed paper bag.",
+  "fps": 24.0,
+  "frames": 192,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "afea2b83ab66a100ece474799aedb6f3bf78da506a4e64bd347564d9607c4c5c",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Brick oven peel turn",
+      "frame": 0
+    },
+    {
+      "name": "Cut · Countertop bagging close-up (f72)",
+      "frame": 72
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "afea2b83ab66a100ece474799aedb6f3bf78da506a4e64bd347564d9607c4c5c",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "58cdad6b2caafc8273157e3a00f98a0e5b377a7fec82fe0e510c2d65f0be5f2e"
+    }
+  ]
+}

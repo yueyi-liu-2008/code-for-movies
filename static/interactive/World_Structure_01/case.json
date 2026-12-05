@@ -1,0 +1,49 @@
+{
+  "case_id": "rally-photo-refit",
+  "session": "Persistent 3D World & Time Span",
+  "prompt": "Documentary footage of the same rally car moving along the gravel course. In one continuous shot follow the white guide from a front three-quarter view past the side profile to a rear three-quarter view. Keep the body proportions, wheels, direction of travel and road position consistent.",
+  "fps": 24.0,
+  "frames": 144,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "5b5fafc1fdb27ba692f525a801877fc4d73762f4a28ab35b86869b3c2b3997b4",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Front three-quarter",
+      "frame": 0
+    },
+    {
+      "name": "Side profile (f72)",
+      "frame": 72
+    },
+    {
+      "name": "Rear three-quarter (f120)",
+      "frame": 120
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "5b5fafc1fdb27ba692f525a801877fc4d73762f4a28ab35b86869b3c2b3997b4",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "seek",
+          "line": 22
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "d4d329549b441065a4454da7e9b33807e99b9b32e28db2b390fb3a475da551e3"
+    }
+  ]
+}

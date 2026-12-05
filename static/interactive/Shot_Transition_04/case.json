@@ -1,0 +1,49 @@
+{
+  "case_id": "kite-workbench-cut",
+  "session": "Shot Cuts & Axis Continuity",
+  "prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
+  "fps": 24.0,
+  "frames": 288,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "4a15628837c19966305622c1db35880434adfbbe2303f8f9b1d9e55c2522611e",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Wide workshop table",
+      "frame": 0
+    },
+    {
+      "name": "Cut · Tabletop close-up (f144)",
+      "frame": 144
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "4a15628837c19966305622c1db35880434adfbbe2303f8f9b1d9e55c2522611e",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "eab324f3d47ce966a98e88edf0489dd43c8ee485e4fa30f6e5057752e34ff844"
+    }
+  ]
+}

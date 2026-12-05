@@ -1,0 +1,49 @@
+{
+  "case_id": "rain-corridor-cut",
+  "session": "Shot Cuts & Axis Continuity",
+  "prompt": "16:9 cinematic realism at late-autumn dusk; warm desk-lamp light against cold blue rain light, with steady rainfall, soft footsteps, and delicate winding clicks; no dialogue or on-screen text. Small wood-floored clock repair shop. A continuous row of dark green wooden drawers runs below the window. The dark wood workbench stands by the window, with an ivory enamel-shaded desk lamp on top. A pale wooden tool board hangs beside the shop door, which opens directly onto the covered walkway. Covered walkway directly outside the repair shop door, with gray-blue stone slabs under the eaves and a square brick column along the open edge. A curtain of rain falls beyond the column. In a tight workbench close-up, 周宁 supports the base with her left hand and turns the winding key exactly two full revolutions with her right thumb and index finger. She releases the key and gently lowers the lid until it seats shut. Hard cut to a lateral tracking shot along the covered walkway. 周宁 walks briskly under the eaves with the closed box hugged to her chest. The camera slows with her as she stops beside the square brick column.",
+  "fps": 24.0,
+  "frames": 192,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "388081d6851a390208e61a69e1b466b03e96655e49d18b99a7a2da28ad5cfb94",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Tabletop winding & lid close",
+      "frame": 0
+    },
+    {
+      "name": "Cut · Rain walkway past shop window (f78)",
+      "frame": 78
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "388081d6851a390208e61a69e1b466b03e96655e49d18b99a7a2da28ad5cfb94",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "acaf85c375990c930c5a6dc17cc1af8a8ac57f90de5b7f533b866e18ff14295f"
+    }
+  ]
+}

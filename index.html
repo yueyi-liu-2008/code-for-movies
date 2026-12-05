@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html data-integrated-gallery="" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Code for Movies — Closed-Loop Markov Video Generation over Code</title>
+<meta content="Code for Movies — Closed-Loop Markov Video Generation over Code." name="description"/>
+<meta content="Code for Movies — Closed-Loop Markov Video Generation over Code" property="og:title"/>
+<meta content="Code for Movies — Closed-Loop Markov Video Generation over Code." property="og:description"/>
+<meta content="website" property="og:type"/>
+<script src="static/js/project-page-entry.js?v=experiment-pairs-2"></script>
+<link href="static/css/style.css?v=gallery-button-row-5" rel="stylesheet"/>
+<link href="static/css/section-atmospheres.css?v=abstract-1" rel="stylesheet"/>
+<link href="static/css/comparison-previews.css?v=1" rel="stylesheet"/>
+<link href="static/css/custom-layout.css?v=8" rel="stylesheet"/>
+<link href="static/css/first-person-bubbles.css?v=group23-pairs-27" rel="stylesheet"/>
+<link href="static/css/integrated-gallery.css?v=1" rel="stylesheet"/>
+<link href="static/css/seamless-gallery.css?v=2" rel="stylesheet"/>
+<link href="static/css/preview-edit-diff.css?v=1" rel="stylesheet"/>
+<link href="static/css/gallery-navigation.css?v=1" rel="stylesheet"/>
+<link href="static/css/local-fonts.css" rel="stylesheet"/></head>
+<body>
+<main>
+<div class="opening-atmosphere">
+<section class="publication-hero">
+<div class="container">
+<h1>
+<span class="title-brand-row">
+<span>Code for Movies</span>
+</span>
+</h1>
+<div class="hero-credits">
+<div aria-label="Authors" class="authors">
+<span class="author-name">Code for Movies Team</span>
+</div>
+</div>
+<nav aria-label="Publication links" class="publication-links">
+<a href="#abstract">
+<img alt="" aria-hidden="true" class="publication-link-icon" src="static/images/paper-badge-icon.svg"/>
+<span>Paper</span>
+</a>
+<a href="https://github.com/yueyi-liu-2008/code-for-movies" rel="noopener noreferrer" target="_blank">
+<img alt="" aria-hidden="true" class="publication-link-icon" src="static/images/github.svg"/>
+<span>Code</span>
+</a>
+</nav>
+<h2 class="demo-heading" id="demo-heading">Demo Video</h2>
+<p class="demo-summary"><strong>TL;DR:</strong> We maintain the state of a movie as explicit 3D code and persistent appearance/scene knowledge bases, render each clip from the current state with identity-colored Three.js blockouts, and feed each generated clip back to correct drift across cuts.</p>
+<div class="intro-video">
+<video aria-label="Project demo video" class="intro-standalone-video" data-src="static/demo/Demo_CodeForMovies.mp4" playsinline="" poster="static/images/first-frames-native/demo-poster.webp" preload="none">
+              Your browser does not support embedded video.
+            </video>
+<button class="demo-load" type="button">Watch</button>
+<p aria-live="polite" class="demo-status" role="status"></p>
+</div>
+</div>
+</section>
+<section aria-labelledby="abstract-heading" class="abstract-section" id="abstract">
+<div class="container">
+<h2 id="abstract-heading">Abstract</h2>
+<p>A movie requires arbitrary duration, several scenes, many shots, and consistency. Video generation models infer each clip rather than compute it, so no spatial structure survives a shot, and a single call is bounded in length. Code is a viable alternative representation, but existing code-based pipelines are open loop, so errors accumulate and textures drift across viewpoints.
+We present Code for Movies, a closed-loop Markov process over code. A language model, as the primary generator, maintains the state of the movie as code, a video model renders each clip from the current state alone, and each clip is fed back to correct the state. A movie can thus grow to arbitrary length, and a cut becomes a change of camera within the same state.
+Knowledge bases of characters, scenes, and textures keep content consistent, and an efficient pipeline runs the loop. Movie Bench probes three capabilities, keeping appearance, keeping spatial relations plausible, and knowing what should change, under five kinds of test. To our knowledge, this is the first model that automatically generates arbitrarily long movies with natural shot transitions and consistent content, at low latency and cost.</p>
+</div>
+</section>
+</div>
+<header class="gallery-intro" id="results"><h2>Gallery</h2></header>
+<section aria-label="Applications" class="application-previews">
+<section class="category-shell" id="shot-transitions"><div class="category-content"><div class="category-overview"><article class="application-preview" data-case="ferry-v9-cut" data-display-name="Shot_Transition_01" data-section="shot-transitions"><div class="comparison-frame"><div class="application-video-pair"><figure><figcaption>Three.js</figcaption><video aria-label="Shot Cuts &amp; Axis Continuity Three.js" data-poster="static/images/first-frames-native/Shot_Transition_01_threejs.webp" data-src="static/project-page-cases/threejs/Shot_Transition_01.mp4" muted="" playsinline="" preload="none"></video></figure><figure><figcaption>Code for Movies</figcaption><video aria-label="Shot Cuts &amp; Axis Continuity Code for Movies" data-poster="static/images/first-frames-native/Shot_Transition_01.webp" data-src="static/project-page-cases/output/Shot_Transition_01.mp4" muted="" playsinline="" preload="none"></video></figure></div><div class="application-transport"><button aria-label="Play video pair" class="application-play" type="button">Play</button><input aria-label="Video pair progress" class="application-seek" disabled="" max="1000" min="0" step="1" type="range" value="0"/><button aria-pressed="false" class="application-sound" type="button">Sound off</button></div><p aria-live="polite" class="application-status" role="status"></p></div><div class="application-copy"><h2><a href="gallery.html#shot-transitions">Shot Cuts &amp; Axis Continuity</a></h2></div></article></div></div></section>
+<section class="category-shell" id="occlusion-consistency"><div class="category-content"><div class="category-overview"><article class="application-preview" data-case="a5-oven-turn" data-display-name="Occlusion_Identity_01" data-section="occlusion-consistency"><div class="comparison-frame"><div class="application-video-pair"><figure><figcaption>Three.js</figcaption><video aria-label="Occlusion &amp; Subject Identity Three.js" data-poster="static/images/first-frames-native/Occlusion_Identity_01_threejs.webp" data-src="static/project-page-cases/threejs/Occlusion_Identity_01.mp4" muted="" playsinline="" preload="none"></video></figure><figure><figcaption>Code for Movies</figcaption><video aria-label="Occlusion &amp; Subject Identity Code for Movies" data-poster="static/images/first-frames-native/Occlusion_Identity_01.webp" data-src="static/project-page-cases/output/Occlusion_Identity_01.mp4" muted="" playsinline="" preload="none"></video></figure></div><div class="application-transport"><button aria-label="Play video pair" class="application-play" type="button">Play</button><input aria-label="Video pair progress" class="application-seek" disabled="" max="1000" min="0" step="1" type="range" value="0"/><button aria-pressed="false" class="application-sound" type="button">Sound off</button></div><p aria-live="polite" class="application-status" role="status"></p></div><div class="application-copy"><h2><a href="gallery.html#occlusion-consistency">Occlusion &amp; Subject Identity</a></h2></div></article></div></div></section>
+<section class="category-shell" id="world-structure"><div class="category-content"><div class="category-overview"><article class="application-preview" data-case="rally-photo-refit" data-display-name="World_Structure_01" data-section="world-structure"><div class="comparison-frame"><div class="application-video-pair"><figure><figcaption>Three.js</figcaption><video aria-label="Persistent 3D World &amp; Time Span Three.js" data-poster="static/images/first-frames-native/World_Structure_01_threejs.webp" data-src="static/project-page-cases/threejs/World_Structure_01.mp4" muted="" playsinline="" preload="none"></video></figure><figure><figcaption>Code for Movies</figcaption><video aria-label="Persistent 3D World &amp; Time Span Code for Movies" data-poster="static/images/first-frames-native/World_Structure_01.webp" data-src="static/project-page-cases/output/World_Structure_01.mp4" muted="" playsinline="" preload="none"></video></figure></div><div class="application-transport"><button aria-label="Play video pair" class="application-play" type="button">Play</button><input aria-label="Video pair progress" class="application-seek" disabled="" max="1000" min="0" step="1" type="range" value="0"/><button aria-pressed="false" class="application-sound" type="button">Sound off</button></div><p aria-live="polite" class="application-status" role="status"></p></div><div class="application-copy"><h2><a href="gallery.html#world-structure">Persistent 3D World &amp; Time Span</a></h2></div></article></div></div></section>
+</section>
+<footer class="project-footer" role="contentinfo">
+<p>Code for Movies © 2026</p>
+</footer>
+</main>
+<script src="static/js/section-atmospheres.js?v=section-order-4" type="module"></script>
+<script src="static/js/demo-video.js?v=2" type="module"></script>
+<script src="static/js/application-previews.js?v=3" type="module"></script>
+<script src="static/js/home-gallery.js?v=2" type="module"></script>
+</body>
+</html>

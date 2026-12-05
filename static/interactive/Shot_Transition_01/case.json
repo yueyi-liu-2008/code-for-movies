@@ -1,0 +1,49 @@
+{
+  "case_id": "ferry-v9-cut",
+  "session": "Shot Cuts & Axis Continuity",
+  "prompt": "",
+  "fps": 24.0,
+  "frames": 144,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "927af555ea7229a74c2b57573a7bd24748bf40d27cc14f4e00d45031e54675b1",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Deck glove handoff",
+      "frame": 0
+    },
+    {
+      "name": "Cut · 180° reverse OTS (f101)",
+      "frame": 101
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "927af555ea7229a74c2b57573a7bd24748bf40d27cc14f4e00d45031e54675b1",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "bde513aa5870df5524c2056951da8cee0c30234c4cce2e180651420e4620ea59"
+    }
+  ]
+}
