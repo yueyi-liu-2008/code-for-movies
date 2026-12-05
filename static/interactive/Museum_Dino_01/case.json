@@ -1,33 +1,33 @@
 {
   "case_id": "dino-museum-cuts",
   "session": "Multi-Angle Museum Dinosaur Cuts",
-  "prompt": "Photorealistic grand natural history museum hall bathed in soft cool overhead daylight from glass skylight vaults and warm museum gallery accents on a mounted fossilized Tyrannosaurus rex skeleton atop a pale travertine marble plinth. Replace vivid crimson geometry markers with mineralized pale-ivory fossil bone and bronze armature; replace azure geometry markers with an antique brass museum plaque. Zero visitors, clean architectural lighting, rich limestone depth.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 480,
+  "frames": 481,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "2e544f3342f5f5ebfc78cd463a2b00763184be58111c13d431e3b78274355cf7",
+  "threejs_sha256": "b32298baaa9c805606f55bf240dd08d34d471294bf84c64f50ec2778a91dcb32",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Front-left hero push (f0)",
+      "name": "Shot 1 · Front-left atrium hero (f0)",
       "frame": 0
     },
     {
-      "name": "Cut 2 · 90° right profile (f96)",
-      "frame": 96
+      "name": "Cut 2 · Right flank profile track (f97)",
+      "frame": 97
     },
     {
-      "name": "Cut 3 · Mezzanine rear-left (f192)",
-      "frame": 192
+      "name": "Cut 3 · Mezzanine rear-left reverse (f193)",
+      "frame": 193
     },
     {
-      "name": "Cut 4 · Skull & jaws close-up (f288)",
-      "frame": 288
+      "name": "Cut 4 · Skull & jaws close-up (f289)",
+      "frame": 289
     },
     {
-      "name": "Cut 5 · Grand hall frontal wide (f384)",
-      "frame": 384
+      "name": "Cut 5 · Atrium wide pull-back (f385)",
+      "frame": 385
     }
   ],
   "default_cutaway": false,
@@ -35,7 +35,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "2e544f3342f5f5ebfc78cd463a2b00763184be58111c13d431e3b78274355cf7",
+      "sha256": "b32298baaa9c805606f55bf240dd08d34d471294bf84c64f50ec2778a91dcb32",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -67,7 +67,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "b75be3ad0ba2fb811ad66402b2ffcea404fab92b675405340fc0edb8b7e352d0"
+      "sha256": "e37a3a23bd733160252ceecffe10ad9e963a47b6f5da40e650a94f87b9666829"
     }
   ]
 }

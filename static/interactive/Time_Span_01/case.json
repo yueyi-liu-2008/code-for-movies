@@ -1,12 +1,12 @@
 {
   "case_id": "c5-seasons",
   "session": "Cross-Season & Time-Span Consistency",
-  "prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
+  "prompt": "16:9 natural 35mm digital cinema realism with crisp architectural and botanical texture, subtle organic grain, locked-off eye-level framing, and quiet urban street-corner ambient sound. Locked-off camera at the exact same eye-level height and orientation in cool, pale winter early-morning light. Fresh snow blankets the pavement and covers the seat of the green wrought-iron bench, while the ginkgo tree stands with only bare branches against the pale morning sky. On the left, the old newsstand's corrugated metal rolling shutter is pulled completely down and closed. On the bench's right armrest, the reddish-brown rust patch remains clearly visible peeking out from beneath the snow as the quiet winter scene holds steady to the end.",
   "fps": 24.0,
   "frames": 192,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "f03dc94ae662006000a9f90489ec867ec06cde77ab1125bfabe926edeae5f2d2",
+  "threejs_sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
   "entry": "runtime/index.html",
   "phases": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "f03dc94ae662006000a9f90489ec867ec06cde77ab1125bfabe926edeae5f2d2",
+      "sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -43,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "03c988a38c6fa8ffb85b33d2fdaea44d25f1ca5242d9760280520d19cbaa7e8c"
+      "sha256": "6971ec5f2695d648dfd3df96b222a5dd06522742207fe71d3845b803cc93a4f8"
     }
   ]
 }

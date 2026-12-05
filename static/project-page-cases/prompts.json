@@ -6,10 +6,10 @@
       "session": "Multi-Angle Museum Dinosaur Cuts",
       "case_id": "dino-museum-cuts",
       "display_name": "Museum_Dino_01",
-      "source_prompt": "Photorealistic grand natural history museum hall bathed in soft cool overhead daylight from glass skylight vaults and warm museum gallery accents on a mounted fossilized Tyrannosaurus rex skeleton atop a pale travertine marble plinth. Replace vivid crimson geometry markers with mineralized pale-ivory fossil bone and bronze armature; replace azure geometry markers with an antique brass museum plaque. Zero visitors, clean architectural lighting, rich limestone depth.",
-      "threejs_sha256": "2e544f3342f5f5ebfc78cd463a2b00763184be58111c13d431e3b78274355cf7",
+      "source_prompt": "",
+      "threejs_sha256": "b32298baaa9c805606f55bf240dd08d34d471294bf84c64f50ec2778a91dcb32",
       "display_code_video_model": "output/Museum_Dino_01.mp4",
-      "display_code_video_model_sha256": "83021f7239de5c2fb98e5683ca392debc4385e633117f0f56a7e7554a42ba35f",
+      "display_code_video_model_sha256": "804cd08a27122bf14c08d6929ad4fe8548e3d6754fa601dc604201b819f85393",
       "interactive_source": "Museum_Dino_01/"
     },
     {
@@ -116,10 +116,10 @@
       "session": "Cross-Season & Time-Span Consistency",
       "case_id": "c5-seasons",
       "display_name": "Time_Span_01",
-      "source_prompt": "16:9 natural observational cinema on a 35mm spherical lens, crisp micro-texture realism, balanced filmic exposure, and quiet urban street-corner ambient soundscape Locked-off camera at the exact same eye-level height, position, and frontal heading facing the street corner in pale blue-gray winter early-morning light: thick white snow blankets the slatted seat and backrest of the Green wrought-iron bench while the reddish-brown rust patch on its right armrest still peeks clearly out from beneath the snow, the ginkgo tree behind it stands stripped to bare dark branches dusted with snow, and the old newsstand on the left has its corrugated metal roll-up shutter pulled completely down. Crisp dawn chill hangs over the silent corner as a few sparse flurries settle lightly onto the snow-covered bench and closed shutter, keeping the exposed rust mark on the right armrest clearly visible beneath the snow in hushed winter morning stillness through the final frame.",
-      "threejs_sha256": "f03dc94ae662006000a9f90489ec867ec06cde77ab1125bfabe926edeae5f2d2",
+      "source_prompt": "16:9 natural 35mm digital cinema realism with crisp architectural and botanical texture, subtle organic grain, locked-off eye-level framing, and quiet urban street-corner ambient sound. Locked-off camera at the exact same eye-level height and orientation in cool, pale winter early-morning light. Fresh snow blankets the pavement and covers the seat of the green wrought-iron bench, while the ginkgo tree stands with only bare branches against the pale morning sky. On the left, the old newsstand's corrugated metal rolling shutter is pulled completely down and closed. On the bench's right armrest, the reddish-brown rust patch remains clearly visible peeking out from beneath the snow as the quiet winter scene holds steady to the end.",
+      "threejs_sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
       "display_code_video_model": "output/Time_Span_01.mp4",
-      "display_code_video_model_sha256": "59327eac396f94a2f2271e27478bef870508794e09ee0af7d85eeefeec857ab6",
+      "display_code_video_model_sha256": "5c226787d91baf34464f98fe456782a84483aea96949ad741e3f2c5639828ad1",
       "interactive_source": "Time_Span_01/"
     }
   ]
