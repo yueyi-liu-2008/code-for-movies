@@ -1,4 +1,7 @@
 {
+  "architectural-cinematics|dino-museum-cuts||": {
+    "src": "static/images/first-frames-native/Museum_Dino_01.webp"
+  },
   "shot-transitions|ferry-v9-cut||": {
     "src": "static/images/first-frames-native/Shot_Transition_01.webp"
   },

@@ -1,6 +1,11 @@
 {
-  "count": 11,
+  "count": 12,
   "cases": [
+    {
+      "case_id": "dino-museum-cuts",
+      "session": "Multi-Angle Museum Dinosaur Cuts",
+      "display_name": "Museum_Dino_01"
+    },
     {
       "case_id": "ferry-v9-cut",
       "session": "Shot Cuts & Axis Continuity",
