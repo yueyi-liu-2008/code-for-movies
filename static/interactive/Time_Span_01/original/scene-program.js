@@ -2,7 +2,7 @@
 import { mountWhiteModelRuntime } from '../../vendors/code-for-movies/runtime-driver.js';
 
 export const FPS = 24;
-export const FRAMES = 192;
+export const FRAMES = 288;
 
 export const IDENTITY_COLORS = {
   "green_bench": "#e03460"
@@ -25,40 +25,84 @@ export const WORLD_ENTITIES = [
       0.0,
       0.0
     ],
-    "parts": 13
+    "parts": 73
   },
   {
-    "id": "street_tree",
+    "id": "street_sidewalk",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      0.0,
+      -0.16,
+      -2.4
+    ],
+    "parts": 11
+  },
+  {
+    "id": "roadway_surface",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      0.0,
+      -0.16,
+      -17.2
+    ],
+    "parts": 4
+  },
+  {
+    "id": "ginkgo_tree",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
-      0.65,
+      0.52,
       0.0,
-      -1.8
+      -0.35
     ],
-    "parts": 10
+    "parts": 39
   },
   {
-    "id": "kiosk",
+    "id": "newsstand_kiosk",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      -1.81,
+      0.0,
+      -6.58
+    ],
+    "parts": 35
+  },
+  {
+    "id": "trash_bin",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
-      -2.6,
+      -5.9,
       0.0,
-      -5.2
+      -12.4
     ],
-    "parts": 3
+    "parts": 7
   },
   {
-    "id": "street_pole",
+    "id": "across_street_buildings",
+    "kind": "architecture",
+    "scene_id": "street_corner",
+    "position": [
+      -1.0,
+      -0.14,
+      -27.5
+    ],
+    "parts": 20
+  },
+  {
+    "id": "far_left_tree",
     "kind": "prop",
     "scene_id": "street_corner",
     "position": [
-      3.4,
+      -7.5,
       0.0,
-      -4.8
+      -15.2
     ],
-    "parts": 2
+    "parts": 24
   },
   {
     "id": "street_corner_shell",
@@ -67,26 +111,35 @@ export const WORLD_ENTITIES = [
     "position": [
       0.0,
       0.0,
-      -3.0
+      -9.0
     ],
-    "parts": 16
+    "parts": 40
   }
 ];
 
 export function shot_1_camera(frame) {
   // Scene: street_corner | Frames: [0..95]
-  // Locked-off camera at the exact same eye-level height and orientation in warm late-autumn afternoon light. The ginkgo tre
-  const startCamera = {"frame": 0, "position": [0.021901976068716703, 1.0233276184852658, 2.2650572071021946], "target": [-0.07434334198598204, 0.41194023259250545, -4.53375140014442], "fov": 34.58};
-  const endCamera = {"frame": 0, "position": [0.021901976068716703, 1.0233276184852658, 2.2650572071021946], "target": [-0.07434334198598204, 0.41194023259250545, -4.53375140014442], "fov": 34.58};
+  // Locked-off camera at eye-level medium-wide framing centered on the street corner in bright early summer daylight: the gr
+  const startCamera = {"frame": 0, "position": [0.387572530650068, 0.7491512944207895, 3.40958781201684], "target": [0.1813618436091503, 0.7274736509671178, -0.6848986033672051], "fov": 26.203};
+  const endCamera = {"frame": 0, "position": [0.387572530650068, 0.7491512944207895, 3.40958781201684], "target": [0.1813618436091503, 0.7274736509671178, -0.6848986033672051], "fov": 26.203};
   const tracked = ["green_bench"];
   return { startCamera, endCamera, tracked };
 }
 
 export function shot_2_camera(frame) {
   // Scene: street_corner | Frames: [96..191]
-  // Locked-off camera at the exact same eye-level height and orientation in cool, pale winter early-morning light. Fresh sno
-  const startCamera = {"frame": 96, "position": [-0.5448190689870968, 0.9199194209758297, 6.3863140854308496], "target": [-0.1203322026420961, 0.5145672152951402, -4.500894517057721], "fov": 21.961};
-  const endCamera = {"frame": 96, "position": [-0.5448190689870968, 0.9199194209758297, 6.3863140854308496], "target": [-0.1203322026420961, 0.5145672152951402, -4.500894517057721], "fov": 21.961};
+  // Locked-off camera at the exact same eye-level height, orientation, and medium-wide framing in crisp deep autumn afternoo
+  const startCamera = {"frame": 96, "position": [0.387572530650068, 0.7491512944207895, 3.40958781201684], "target": [0.1813618436091503, 0.7274736509671178, -0.6848986033672051], "fov": 26.203};
+  const endCamera = {"frame": 96, "position": [0.387572530650068, 0.7491512944207895, 3.40958781201684], "target": [0.1813618436091503, 0.7274736509671178, -0.6848986033672051], "fov": 26.203};
+  const tracked = ["green_bench"];
+  return { startCamera, endCamera, tracked };
+}
+
+export function shot_3_camera(frame) {
+  // Scene: street_corner | Frames: [192..287]
+  // Locked-off camera at the exact same eye-level height, orientation, and medium-wide framing in pale cold winter morning l
+  const startCamera = {"frame": 192, "position": [0.3096144594723673, 0.8608981319652733, 3.2882306776674564], "target": [-0.04674582139699218, 0.7209483769502114, -5.3019971574709235], "fov": 26.203};
+  const endCamera = {"frame": 192, "position": [0.3096144594723673, 0.8608981319652733, 3.2882306776674564], "target": [-0.04674582139699218, 0.7209483769502114, -5.3019971574709235], "fov": 26.203};
   const tracked = ["green_bench"];
   return { startCamera, endCamera, tracked };
 }

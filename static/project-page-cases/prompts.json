@@ -1,6 +1,6 @@
 {
   "schema": "project-page-case-prompts-v1",
-  "count": 13,
+  "count": 12,
   "items": [
     {
       "session": "Multi-Angle Museum Dinosaur Cuts",
@@ -96,10 +96,10 @@
       "session": "Cross-Season & Time-Span Consistency",
       "case_id": "c5-seasons",
       "display_name": "Time_Span_01",
-      "source_prompt": "16:9 natural 35mm digital cinema realism with crisp architectural and botanical texture, subtle organic grain, locked-off eye-level framing, and quiet urban street-corner ambient sound. Locked-off camera at the exact same eye-level height and orientation in cool, pale winter early-morning light. Fresh snow blankets the pavement and covers the seat of the green wrought-iron bench, while the ginkgo tree stands with only bare branches against the pale morning sky. On the left, the old newsstand's corrugated metal rolling shutter is pulled completely down and closed. On the bench's right armrest, the reddish-brown rust patch remains clearly visible peeking out from beneath the snow as the quiet winter scene holds steady to the end.",
-      "threejs_sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
+      "source_prompt": "",
+      "threejs_sha256": "a6b0b8ca53a8958eb3c136abc7b57d2a3defdf81071b35f7451f5badbbe6b993",
       "display_code_video_model": "output/Time_Span_01.mp4",
-      "display_code_video_model_sha256": "5c226787d91baf34464f98fe456782a84483aea96949ad741e3f2c5639828ad1",
+      "display_code_video_model_sha256": "e2e42984fc9e11f43aacc13f95962ccf096220c4e0841ab628c6a0b2551f4c4d",
       "interactive_source": "Time_Span_01/"
     },
     {
@@ -121,16 +121,6 @@
       "display_code_video_model": "output/Time_Span_03.mp4",
       "display_code_video_model_sha256": "0ebecdd43d00ab58be2d4468d7ab7f1d721c003d0060c52c9f0424247662d559",
       "interactive_source": "Time_Span_03/"
-    },
-    {
-      "session": "Cross-Season & Time-Span Consistency",
-      "case_id": "eval23-c5-three-seasons",
-      "display_name": "Time_Span_04",
-      "source_prompt": "",
-      "threejs_sha256": "6487109553a09a618792102e2a1c95663394ea350b204be9678ff4d9db68cb40",
-      "display_code_video_model": "output/Time_Span_04.mp4",
-      "display_code_video_model_sha256": "bfff6d16b3300e7e8be2ae40196778586f6555607d5229388571fc834c6a5ef6",
-      "interactive_source": "Time_Span_04/"
     }
   ]
 }

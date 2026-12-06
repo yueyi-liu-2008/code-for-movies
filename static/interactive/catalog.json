@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 12,
   "cases": [
     {
       "case_id": "dino-museum-cuts",
@@ -60,11 +60,6 @@
       "case_id": "eval23-c4-day-night",
       "session": "Cross-Season & Time-Span Consistency",
       "display_name": "Time_Span_03"
-    },
-    {
-      "case_id": "eval23-c5-three-seasons",
-      "session": "Cross-Season & Time-Span Consistency",
-      "display_name": "Time_Span_04"
     }
   ]
 }

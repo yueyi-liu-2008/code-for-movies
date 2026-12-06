@@ -1,21 +1,25 @@
 {
   "case_id": "c5-seasons",
   "session": "Cross-Season & Time-Span Consistency",
-  "prompt": "16:9 natural 35mm digital cinema realism with crisp architectural and botanical texture, subtle organic grain, locked-off eye-level framing, and quiet urban street-corner ambient sound. Locked-off camera at the exact same eye-level height and orientation in cool, pale winter early-morning light. Fresh snow blankets the pavement and covers the seat of the green wrought-iron bench, while the ginkgo tree stands with only bare branches against the pale morning sky. On the left, the old newsstand's corrugated metal rolling shutter is pulled completely down and closed. On the bench's right armrest, the reddish-brown rust patch remains clearly visible peeking out from beneath the snow as the quiet winter scene holds steady to the end.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 192,
+  "frames": 288,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
+  "threejs_sha256": "a6b0b8ca53a8958eb3c136abc7b57d2a3defdf81071b35f7451f5badbbe6b993",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Autumn leaves & open kiosk",
+      "name": "Shot 1 · Early summer ginkgo (f0)",
       "frame": 0
     },
     {
-      "name": "Cut · Winter snow & closed shutter (f96)",
+      "name": "Cut 2 · Late autumn golden leaves (f96)",
       "frame": 96
+    },
+    {
+      "name": "Cut 3 · Winter snow bench (f192)",
+      "frame": 192
     }
   ],
   "default_cutaway": false,
@@ -23,7 +27,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "801685644678817a54e6c017516113e47fbe49605f03b01232d10ce97dc8dbe5",
+      "sha256": "a6b0b8ca53a8958eb3c136abc7b57d2a3defdf81071b35f7451f5badbbe6b993",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -34,8 +38,12 @@
           "line": 22
         },
         {
-          "name": "seek",
+          "name": "shot_3_camera",
           "line": 31
+        },
+        {
+          "name": "seek",
+          "line": 40
         }
       ]
     }
@@ -43,7 +51,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "6971ec5f2695d648dfd3df96b222a5dd06522742207fe71d3845b803cc93a4f8"
+      "sha256": "b77e78395ff5e0d7ba7fcb4d61adac1662ef028f111ed8e8c6fe7655fa4e75e9"
     }
   ]
 }
