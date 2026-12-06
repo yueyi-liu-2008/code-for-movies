@@ -31,7 +31,7 @@
 </div>
 </div>
 <h1 class="studio-title">Interactive Studio</h1>
-<p class="studio-subtitle">Describe a scene in any language. Our director plans coherent shot cuts automatically and synthesizes your multi-shot clip in one pass (up to 30 seconds).</p>
+<p class="studio-subtitle">Describe a scene in any language. Our director automatically decides clip duration (up to 30s), plans coherent shot cuts, and synthesizes your multi-shot clip.</p>
 </div>
 </header>
 </div>
@@ -46,24 +46,6 @@
 </div>
 <textarea class="studio-textarea" id="studio-prompt" maxlength="2000" placeholder="Example: 黄昏雨后的霓虹小巷，一只橘猫跃上木箱回头看镜头，切镜至水洼倒映霓虹灯光与行人剪影..." required=""></textarea>
 <div class="studio-examples" id="studio-examples"></div>
-</div>
-
-<div class="studio-control-group">
-<div class="studio-field-label">
-<label for="studio-duration">Clip Duration</label>
-<span class="studio-field-hint">4s – 30s max</span>
-</div>
-<div class="studio-duration-row">
-<input class="studio-range" id="studio-duration" max="30" min="4" step="1" type="range" value="12"/>
-<span class="studio-duration-pill" id="studio-duration-value">12s</span>
-</div>
-<div class="studio-pill-row">
-<button aria-pressed="false" class="studio-choice-btn" data-duration-preset="8" type="button">8s</button>
-<button aria-pressed="true" class="studio-choice-btn" data-duration-preset="12" type="button">12s</button>
-<button aria-pressed="false" class="studio-choice-btn" data-duration-preset="16" type="button">16s</button>
-<button aria-pressed="false" class="studio-choice-btn" data-duration-preset="24" type="button">24s</button>
-<button aria-pressed="false" class="studio-choice-btn" data-duration-preset="30" type="button">30s</button>
-</div>
 </div>
 
 <div class="studio-options-row">
@@ -112,12 +94,12 @@
 <div class="studio-placeholder" id="studio-placeholder">
 <div class="studio-spinner" hidden="" id="studio-spinner"></div>
 <strong id="studio-placeholder-title">Ready to Direct Your Scene</strong>
-<p id="studio-placeholder-desc">Enter a prompt and choose a duration up to 30 seconds to generate a multi-cut video clip.</p>
+<p id="studio-placeholder-desc">Enter a prompt or pick an example — shot cuts and clip duration (up to 30s) are planned automatically.</p>
 </div>
 </div>
 
 <div class="studio-video-toolbar">
-<span class="studio-video-meta" id="studio-video-meta">Max duration: 30s</span>
+<span class="studio-video-meta" id="studio-video-meta">Auto duration · ≤ 30s</span>
 <a class="studio-download-btn" download="" hidden="" href="#" id="studio-download-btn">Download MP4</a>
 </div>
 
@@ -142,6 +124,6 @@
 </footer>
 </main>
 <script src="static/js/section-atmospheres.js?v=section-order-4" type="module"></script>
-<script src="static/js/studio.js?v=da56bf7c" type="module"></script>
+<script src="static/js/studio.js?v=9f6e6ab3" type="module"></script>
 </body>
 </html>
