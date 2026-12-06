@@ -6,7 +6,7 @@
   "frames": 481,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "5d17c88eacfe9bb54ab5e001ca61b4fb27e83ddcbe1381173ba9acfd1c55baaf",
+  "threejs_sha256": "36ba69b7b901ff128c24abac8a6ccfc908e46b20f5ba6358fe6fbaae2c3f893c",
   "entry": "runtime/index.html",
   "phases": [
     {
@@ -35,7 +35,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "5d17c88eacfe9bb54ab5e001ca61b4fb27e83ddcbe1381173ba9acfd1c55baaf",
+      "sha256": "36ba69b7b901ff128c24abac8a6ccfc908e46b20f5ba6358fe6fbaae2c3f893c",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -58,16 +58,8 @@
           "line": 49
         },
         {
-          "name": "shot_6_camera",
-          "line": 58
-        },
-        {
-          "name": "shot_7_camera",
-          "line": 67
-        },
-        {
           "name": "seek",
-          "line": 76
+          "line": 58
         }
       ]
     }
@@ -75,7 +67,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "b0aa9e015c4f4bb8abe8727520bd63cdfe2c32f0315dd361ae42d4b31385bd51"
+      "sha256": "6a05944789ce198d5ea11b498d32c807bb62c626dd0c2f917813f5a4bc1a1633"
     }
   ]
 }

@@ -61,11 +61,12 @@ export function makeWhiteModels(THREE, world, propColors = new Map(), identityCo
   const finish = (color, roughness, metalness = 0) =>
     new THREE.MeshStandardMaterial({
       color, roughness, metalness,
-      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+      polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2,
     });
   const neutral = finish('#dad8d1', .82);
   const structural = {
     floor: finish('#bebbb3', .90),
+    plinth: finish('#c6c3bb', .86),
     roof: finish('#c8c6be', .85),
     ceiling: finish('#d5d3cc', .86),
     trim: finish('#e6e4de', .72),
@@ -98,7 +99,11 @@ export function makeWhiteModels(THREE, world, propColors = new Map(), identityCo
   }
   function sceneryMaterial(part, entity) {
     const pid = (part.id ?? '').toLowerCase();
+    const eid = (entity?.id ?? '').toLowerCase();
     const st = (entity?.structure_type ?? '').toLowerCase();
+    if (/(?:^|_)(?:plinth|pedestal)(?:_|\d|$)/.test(eid)) {
+      return structural.plinth;
+    }
     if (part.shape?.stairs || st === 'terrain' && /^(?:floor|ground)(?:_|$)/.test(pid)
         || /(?:^|_)(?:floor|deck|plinth|paving|ground|step|stair|tread|ramp|landing|threshold|sill)(?:_|\d|$)/.test(pid)) {
       return structural.floor;
@@ -490,7 +495,7 @@ export function makeWhiteModels(THREE, world, propColors = new Map(), identityCo
   }
 
   const edgeMaterial = new THREE.LineBasicMaterial({
-    color: '#32373e', transparent: true, opacity: 0.40, depthWrite: false,
+    color: '#32373e', transparent: true, opacity: 0.15, depthWrite: false,
   });
   const foliageEdgeMaterial = new THREE.LineBasicMaterial({
     color: '#32373e', transparent: true, opacity: 0.16, depthWrite: false,
@@ -569,7 +574,11 @@ export function makeWhiteModels(THREE, world, propColors = new Map(), identityCo
       const mesh = new THREE.Mesh(meshGeometry, surface);
       if (surface === glazing) mesh.userData.clearPane = true;
       mesh.scale.fromArray(part.size.map((value, index) => value / bounds[index]));
-      if (surface !== glazing && !terrain && !car) {
+      const eidLower = (entity?.id ?? '').toLowerCase();
+      const pidLower = (part.id ?? '').toLowerCase();
+      const skipStepEdges = /(?:^|_)(?:plinth|pedestal)(?:_|\d|$)/.test(eidLower)
+        || /(?:^|_)(?:floor|deck|plinth|paving|ground|step|stair|tread|ramp|landing|threshold|sill|molding|cornice|recess|base|abacus|collar)(?:_|\d|$)/.test(pidLower);
+      if (surface !== glazing && !terrain && !car && !skipStepEdges) {
         const shapeKey = typeof part.shape === 'object' ? JSON.stringify(part.shape) : part.shape;
         const edgeSource = part.shape === 'box' ? shapes.box[0] : meshGeometry;
         const edgeGeom = edgeGeometryFor(shapeKey, edgeSource);

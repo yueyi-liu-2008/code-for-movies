@@ -62,8 +62,8 @@ export async function mountWhiteModelRuntime(sceneUrl = './scene.json') {
 
   const width = data.width || 960;
   const height = data.height || 540;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -115,7 +115,7 @@ export async function mountWhiteModelRuntime(sceneUrl = './scene.json') {
     scene.add(fallbackGround);
   }
 
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.03, 250);
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.12, 160);
   const propColors = new Map(Object.entries(data.prop_colors ?? {}));
   const identityColors = new Map(Object.entries(data.identity_colors ?? {}));
   const entities = makeWhiteModels(THREE, data.world, propColors, identityColors);

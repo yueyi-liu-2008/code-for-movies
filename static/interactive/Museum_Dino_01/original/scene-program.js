@@ -115,48 +115,19 @@ export const WORLD_ENTITIES = [
       0.0
     ],
     "parts": 14
-  },
-  {
-    "id": "museum_atrium_shell",
-    "kind": "architecture",
-    "scene_id": "museum_atrium",
-    "position": [
-      0.0,
-      0.0,
-      0.0
-    ],
-    "parts": 16
   }
 ];
 
 export function shot_1_camera(frame) {
-  // Scene: museum_atrium | Frames: [0..47]
+  // Scene: museum_atrium | Frames: [0..96]
   // Observed shot
   const startCamera = {"frame": 0, "position": [-0.25419936889488715, 1.0988279955067473, 8.833867349846788], "target": [0.06957025438245992, 3.3868, 0.11367216291023985], "fov": 56};
-  const endCamera = {"frame": 0, "position": [-0.25419936889488715, 1.0988279955067473, 8.833867349846788], "target": [0.06957025438245992, 3.3868, 0.11367216291023985], "fov": 56};
-  const tracked = [];
-  return { startCamera, endCamera, tracked };
-}
-
-export function shot_2_camera(frame) {
-  // Scene: museum_atrium | Frames: [48..95]
-  // Observed shot
-  const startCamera = {"frame": 48, "position": [-0.13038642001685166, 0.4986791456875883, 8.36727095237523], "target": [0.24394817176330394, 3.5058336996548385, 0.03208737540376526], "fov": 52};
-  const endCamera = {"frame": 48, "position": [-0.13038642001685166, 0.4986791456875883, 8.36727095237523], "target": [0.24394817176330394, 3.5058336996548385, 0.03208737540376526], "fov": 52};
-  const tracked = [];
-  return { startCamera, endCamera, tracked };
-}
-
-export function shot_3_camera(frame) {
-  // Scene: museum_atrium | Frames: [96..96]
-  // Observed shot
-  const startCamera = {"frame": 96, "position": [-0.02166463203687269, 0.45, 7.384284341169035], "target": [0.38440676959909137, 3.6305950691886535, -0.03328659538124226], "fov": 50};
   const endCamera = {"frame": 96, "position": [-0.02166463203687269, 0.45, 7.384284341169035], "target": [0.38440676959909137, 3.6305950691886535, -0.03328659538124226], "fov": 50};
   const tracked = [];
   return { startCamera, endCamera, tracked };
 }
 
-export function shot_4_camera(frame) {
+export function shot_2_camera(frame) {
   // Scene: museum_atrium | Frames: [97..192]
   // Orthogonal 90-degree lateral side profile tracking smoothly along the right flank of the Tyrannosaurus rex skeleton, gli
   const startCamera = {"frame": 97, "position": [-1.8, 4.0, 4.8], "target": [-1.8, 4.2, 0.4], "fov": 34};
@@ -165,7 +136,7 @@ export function shot_4_camera(frame) {
   return { startCamera, endCamera, tracked };
 }
 
-export function shot_5_camera(frame) {
+export function shot_3_camera(frame) {
   // Scene: museum_atrium | Frames: [193..288]
   // High-angle mezzanine three-quarter rear-left reverse shot looking down across the sweeping tail vertebrae, hip girdle, a
   const startCamera = {"frame": 193, "position": [-6.940453481565739, 8.215841065726176, -7.632907371849437], "target": [-0.7559065396075217, 2.9844269828818666, -0.3820016082189701], "fov": 32.913};
@@ -174,7 +145,7 @@ export function shot_5_camera(frame) {
   return { startCamera, endCamera, tracked };
 }
 
-export function shot_6_camera(frame) {
+export function shot_4_camera(frame) {
   // Scene: museum_atrium | Frames: [289..384]
   // Tight dramatic low-angle close-up starting on the weathered fossilized skull and serrated teeth of the Tyrannosaurus rex
   const startCamera = {"frame": 289, "position": [-2.1588563670783127, 3.156217275529891, 4.053951979476998], "target": [0.1210610826807419, 10.44078523458432, -11.738654882588314], "fov": 34.745};
@@ -183,7 +154,7 @@ export function shot_6_camera(frame) {
   return { startCamera, endCamera, tracked };
 }
 
-export function shot_7_camera(frame) {
+export function shot_5_camera(frame) {
   // Scene: museum_atrium | Frames: [385..480]
   // Symmetrical dead-center frontal wide pull-back down the grand hall's central axis, receding smoothly to frame the entire
   const startCamera = {"frame": 385, "position": [-0.06952691660795735, 2.077471654350983, 7.398866095022788], "target": [-0.032578523471216335, 2.702524660896625, 2.6798193640119177], "fov": 60.577};

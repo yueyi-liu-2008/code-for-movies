@@ -47,6 +47,10 @@ export function guideLighting(THREE, renderer, scene, models) {
   const keyDir = light.position.clone().normalize();
   const _box = new THREE.Box3();
   const _meshBox = new THREE.Box3();
+  const _center = new THREE.Vector3();
+  const _size = new THREE.Vector3();
+  const _right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), keyDir).normalize();
+  const _up = new THREE.Vector3().crossVectors(keyDir, _right).normalize();
   let prevExtent = 8;
   let prevOffsetLen = 20;
   return (x, y, z, moodState = null) => {
@@ -73,15 +77,38 @@ export function guideLighting(THREE, renderer, scene, models) {
       });
     }
     let halfExtent = 8;
+    let tx = x;
+    let ty = y;
+    let tz = z;
     if (!_box.isEmpty()) {
-      const maxDx = Math.max(Math.abs(_box.min.x - x), Math.abs(_box.max.x - x));
-      const maxDy = Math.max(Math.abs(_box.min.y - y), Math.abs(_box.max.y - y));
-      const maxDz = Math.max(Math.abs(_box.min.z - z), Math.abs(_box.max.z - z));
-      const radius = Math.hypot(maxDx, maxDy, maxDz);
-      halfExtent = Math.max(8, Math.min(28, radius * 1.12));
+      _box.getCenter(_center);
+      _box.getSize(_size);
+      const boxRadius = 0.5 * _size.length();
+      if (boxRadius <= 24) {
+        // Freeze shadow frustum center and extent to the static scene bounds so shadows never swim as the camera glides.
+        tx = Math.round(_center.x * 4) / 4;
+        ty = Math.round(_center.y * 4) / 4;
+        tz = Math.round(_center.z * 4) / 4;
+        halfExtent = Math.max(8, Math.min(28, Math.ceil(boxRadius * 1.15 * 2) / 2));
+      } else {
+        const maxDx = Math.max(Math.abs(_box.min.x - x), Math.abs(_box.max.x - x));
+        const maxDy = Math.max(Math.abs(_box.min.y - y), Math.abs(_box.max.y - y));
+        const maxDz = Math.max(Math.abs(_box.min.z - z), Math.abs(_box.max.z - z));
+        const radius = Math.hypot(maxDx, maxDy, maxDz);
+        halfExtent = Math.max(8, Math.min(28, Math.ceil(radius * 1.12 * 2) / 2));
+        const texel = (2 * halfExtent) / 2048;
+        _center.set(x, y, z);
+        const rx = Math.round(_center.dot(_right) / texel) * texel;
+        const uy = Math.round(_center.dot(_up) / texel) * texel;
+        const kz = _center.dot(keyDir);
+        _center.copy(_right).multiplyScalar(rx).addScaledVector(_up, uy).addScaledVector(keyDir, kz);
+        tx = _center.x;
+        ty = _center.y;
+        tz = _center.z;
+      }
     }
     const offsetLen = Math.max(20, halfExtent * 1.75);
-    light.target.position.set(x, y, z);
+    light.target.position.set(tx, ty, tz);
     light.position.copy(light.target.position).addScaledVector(keyDir, offsetLen);
     if (Math.abs(halfExtent - prevExtent) > 0.25 || Math.abs(offsetLen - prevOffsetLen) > 0.25) {
       Object.assign(light.shadow.camera, {
