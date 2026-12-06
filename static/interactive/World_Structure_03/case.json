@@ -1,17 +1,21 @@
 {
-  "case_id": "c2-threshold",
+  "case_id": "eval23-b5-store-cut",
   "session": "Persistent 3D World & Vehicle Orbit",
-  "prompt": "16:9 naturalistic coastal daylight cinema; cool shaded workshop interior opening onto bright seaside sunlight, weathered wood, peeling limewash and brick textures, quiet interior ambiance transitioning to gentle sea breeze and distant surf. Open coastal courtyard directly connected to the old workshop at the shared wooden back door and gray stone threshold; the door opens outward to the right toward the same peeling whitewashed porch pillar standing under the eaves on the right, a wooden bench sits flush against the left courtyard wall, and a low weathered brick wall runs straight ahead overlooking the wide open sea and sky. Steady side-angle courtyard camera looking obliquely forward past the doorway toward the low brick wall and wide open sea and sky, with the same peeling whitewashed porch pillar on the right edge of frame, the wooden bench along the left courtyard wall, the same gray stone threshold directly behind the woman's feet, and the same back door standing open outward to the right in the matching direction. Still carrying the small wooden box, the woman finishes clearing the threshold, takes a few unhurried steps into the sunlit courtyard, and pauses facing the low brick wall and open sea.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 120,
+  "frames": 241,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
+  "threejs_sha256": "64058c480ad11adc06580bce3717f9c66272da28606546dea27fc5a973854a8a",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Threshold passage",
+      "name": "Shot 1 · Neon convenience store exterior (f0)",
       "frame": 0
+    },
+    {
+      "name": "Cut 2 · Interior cash counter (f121)",
+      "frame": 121
     }
   ],
   "default_cutaway": false,
@@ -19,15 +23,19 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
+      "sha256": "64058c480ad11adc06580bce3717f9c66272da28606546dea27fc5a973854a8a",
       "functions": [
         {
           "name": "shot_1_camera",
           "line": 13
         },
         {
-          "name": "seek",
+          "name": "shot_2_camera",
           "line": 22
+        },
+        {
+          "name": "seek",
+          "line": 31
         }
       ]
     }
@@ -35,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "a199884673c108f05ea14a2d03cbd186382950d4dc8cf0c0f62d80dc05cc9c44"
+      "sha256": "38599e6a5cf0a30b9b6d2d134fcff261339082bfbe11af8614b3eb7a1ed05776"
     }
   ]
 }

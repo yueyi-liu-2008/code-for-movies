@@ -1,21 +1,25 @@
 {
-  "case_id": "kite-doorway-return",
+  "case_id": "eval23-b3-axis-hold",
   "session": "Shot Cuts & Axis Continuity",
-  "prompt": "Follow the proxy for placement, paths and framing. Keep the same soft coastal morning light, with worn wood, mottled plaster and matte paper. The Coral Swallow Kite has two tails, an old beige triangle on its own left tip and a small translucent ivory repair on its inner right wing. Keep the fine pale line attached from the Wooden Line Spool to the front bridle. Use quiet, natural gestures. 16:9, silent, with no dialogue, narration, subtitles or visible writing.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 288,
+  "frames": 289,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "83a199adceedc3abb6d8a81ee58429c2d8d48cc770289293e7c47b2c4ccc905c",
+  "threejs_sha256": "f783a9ba6e16731ce42cd5934e989a70d4b9567595eb3138c9ce18046a505253",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Seaside pergola kite catch",
+      "name": "Shot 1 · Warehouse shutter standoff wide (f0)",
       "frame": 0
     },
     {
-      "name": "Cut · Interior doorway return (f168)",
-      "frame": 168
+      "name": "Cut 2 · Same-side medium push-in (f97)",
+      "frame": 97
+    },
+    {
+      "name": "Cut 3 · Tighter 180° axis lock (f193)",
+      "frame": 193
     }
   ],
   "default_cutaway": false,
@@ -23,7 +27,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "83a199adceedc3abb6d8a81ee58429c2d8d48cc770289293e7c47b2c4ccc905c",
+      "sha256": "f783a9ba6e16731ce42cd5934e989a70d4b9567595eb3138c9ce18046a505253",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -34,8 +38,12 @@
           "line": 22
         },
         {
-          "name": "seek",
+          "name": "shot_3_camera",
           "line": 31
+        },
+        {
+          "name": "seek",
+          "line": 40
         }
       ]
     }
@@ -43,7 +51,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "772f4435e75ca2edfd2bedef92cdeefe075e06914ea748410dbfb3d9a4128914"
+      "sha256": "fdea596998e2e62346c540d44690f2fe06453310b017583c96c62f09fd1f81d5"
     }
   ]
 }

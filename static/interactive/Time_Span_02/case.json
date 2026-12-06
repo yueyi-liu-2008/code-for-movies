@@ -1,0 +1,57 @@
+{
+  "case_id": "eval23-d4-house-decay",
+  "session": "Cross-Season & Time-Span Consistency",
+  "prompt": "",
+  "fps": 24.0,
+  "frames": 289,
+  "width": 960,
+  "height": 540,
+  "threejs_sha256": "a9ba0ae616a5d192243bedf68585ba6a1065442d4142e8341d3fa2dacf06e51b",
+  "entry": "runtime/index.html",
+  "phases": [
+    {
+      "name": "Shot 1 · Fresh brick house (f0)",
+      "frame": 0
+    },
+    {
+      "name": "Cut 2 · 20-year water stains (f97)",
+      "frame": 97
+    },
+    {
+      "name": "Cut 3 · Scaffolding renovation (f193)",
+      "frame": 193
+    }
+  ],
+  "default_cutaway": false,
+  "sources": [
+    {
+      "name": "scene-program.js",
+      "path": "original/scene-program.js",
+      "sha256": "a9ba0ae616a5d192243bedf68585ba6a1065442d4142e8341d3fa2dacf06e51b",
+      "functions": [
+        {
+          "name": "shot_1_camera",
+          "line": 13
+        },
+        {
+          "name": "shot_2_camera",
+          "line": 22
+        },
+        {
+          "name": "shot_3_camera",
+          "line": 31
+        },
+        {
+          "name": "seek",
+          "line": 40
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/scene.json",
+      "sha256": "85567c2323023c6a3aa3e8f31ad5c599ee4ab56e77e64142dd5e1eadf6d15775"
+    }
+  ]
+}

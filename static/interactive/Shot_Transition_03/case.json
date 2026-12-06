@@ -1,21 +1,25 @@
 {
-  "case_id": "kite-workbench-cut",
+  "case_id": "eval23-b4-cut-timing",
   "session": "Shot Cuts & Axis Continuity",
-  "prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 288,
+  "frames": 289,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
+  "threejs_sha256": "36ee0c8a3a9da91f43276a382f93819777ba2e3f36e1a61e250c4527893e0175",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Wide workshop table",
+      "name": "Shot 1 · Bus stop folded map (f0)",
       "frame": 0
     },
     {
-      "name": "Cut · Tabletop close-up (f144)",
-      "frame": 144
+      "name": "Cut 2 · Interior window bus pass (f97)",
+      "frame": 97
+    },
+    {
+      "name": "Cut 3 · Bus stop return (f193)",
+      "frame": 193
     }
   ],
   "default_cutaway": false,
@@ -23,7 +27,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
+      "sha256": "36ee0c8a3a9da91f43276a382f93819777ba2e3f36e1a61e250c4527893e0175",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -34,8 +38,12 @@
           "line": 22
         },
         {
-          "name": "seek",
+          "name": "shot_3_camera",
           "line": 31
+        },
+        {
+          "name": "seek",
+          "line": 40
         }
       ]
     }
@@ -43,7 +51,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "eab324f3d47ce966a98e88edf0489dd43c8ee485e4fa30f6e5057752e34ff844"
+      "sha256": "d88ba0831d6dad2e86096e97ee5b3459200effc38e33c3e3e27237993189f6ce"
     }
   ]
 }

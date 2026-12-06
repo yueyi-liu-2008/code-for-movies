@@ -2,220 +2,199 @@
 import { mountWhiteModelRuntime } from '../../vendors/code-for-movies/runtime-driver.js';
 
 export const FPS = 24;
-export const FRAMES = 144;
+export const FRAMES = 217;
 
 export const IDENTITY_COLORS = {
-  "woman": "#e03460",
-  "messenger_bag": "#338bed",
-  "umbrella": "#30b771",
-  "postman": "#e9a02b"
+  "zhou_ning": "#e03460",
+  "umbrella_customer": "#338bed",
+  "customer_umbrella": "#ab55db",
+  "brass_awl": "#30b771",
+  "old_leather_shoe": "#e9a02b",
+  "workbench_table": "#23aab0",
+  "sewing_machine": "#df5940",
+  "bench_tools": "#9cb62d",
+  "stall_tool_rack": "#6549e7"
 };
 
 export const WORLD_SCENES = [
   {
-    "id": "post_office_exterior",
-    "kind": "scene"
-  },
-  {
-    "id": "post_office_interior",
+    "id": "shoe_repair_stall",
     "kind": "scene"
   }
 ];
 
 export const WORLD_ENTITIES = [
   {
-    "id": "facade_pier_left",
-    "kind": "prop",
-    "scene_id": "post_office_exterior",
-    "position": [
-      -1.8,
-      0.0,
-      0.22
-    ],
-    "parts": 2
-  },
-  {
-    "id": "facade_pier_right",
-    "kind": "prop",
-    "scene_id": "post_office_exterior",
-    "position": [
-      1.8,
-      0.0,
-      0.22
-    ],
-    "parts": 2
-  },
-  {
-    "id": "entrance_awning",
-    "kind": "prop",
-    "scene_id": "post_office_exterior",
-    "position": [
-      0.0,
-      2.42,
-      0.46
-    ],
-    "parts": 4
-  },
-  {
-    "id": "postal_sign",
-    "kind": "prop",
-    "scene_id": "post_office_exterior",
-    "position": [
-      0.0,
-      2.92,
-      0.1
-    ],
-    "parts": 5
-  },
-  {
-    "id": "street_mailbox",
-    "kind": "prop",
-    "scene_id": "post_office_exterior",
-    "position": [
-      -1.65,
-      0.0,
-      0.82
-    ],
-    "parts": 7
-  },
-  {
-    "id": "woman",
+    "id": "zhou_ning",
     "kind": "person",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      -0.28,
-      0.02,
-      -0.95
+      0.0,
+      0.0,
+      -0.18
     ],
-    "parts": 27
+    "parts": 49
   },
   {
-    "id": "messenger_bag",
-    "kind": "prop",
-    "scene_id": "post_office_interior",
-    "position": [
-      -0.12,
-      0.78,
-      -1.05
-    ],
-    "parts": 6
-  },
-  {
-    "id": "umbrella",
-    "kind": "prop",
-    "scene_id": "post_office_interior",
-    "position": [
-      -0.02,
-      0.46,
-      -0.7
-    ],
-    "parts": 4
-  },
-  {
-    "id": "postman",
+    "id": "umbrella_customer",
     "kind": "person",
-    "scene_id": "post_office_exterior",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      -1.95,
+      0.7,
       0.0,
-      2.1
+      -0.65
     ],
-    "parts": 27
+    "parts": 49
   },
   {
-    "id": "vestibule_mat",
+    "id": "customer_umbrella",
     "kind": "prop",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      0.0,
-      0.0,
-      -0.85
+      0.6,
+      0.95,
+      -0.65
     ],
-    "parts": 3
+    "parts": 14
   },
   {
-    "id": "notice_board",
+    "id": "brass_awl",
     "kind": "prop",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      -2.14,
-      1.3,
-      -1.35
+      0.115,
+      1.07,
+      -0.065
     ],
-    "parts": 5
+    "parts": 8
   },
   {
-    "id": "vestibule_ceiling_light",
+    "id": "old_leather_shoe",
     "kind": "prop",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      0.0,
-      3.08,
-      -1.3
+      0.07,
+      0.9,
+      0.18
     ],
-    "parts": 2
+    "parts": 24
   },
   {
-    "id": "service_counter",
+    "id": "workbench_table",
     "kind": "prop",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
     "position": [
+      -0.16,
       0.0,
-      0.0,
-      -3.75
+      0.24
     ],
-    "parts": 5
+    "parts": 14
   },
   {
-    "id": "entrance_doors",
-    "kind": "architecture",
-    "scene_id": "post_office_exterior",
+    "id": "sewing_machine",
+    "kind": "prop",
+    "scene_id": "shoe_repair_stall",
     "position": [
-      0.0,
-      0.0,
-      0.0
-    ],
-    "parts": 15
-  },
-  {
-    "id": "post_office_exterior_extension_shell",
-    "kind": "architecture",
-    "scene_id": "post_office_exterior",
-    "position": [
-      0.0,
-      0.0,
-      2.5
+      -0.5,
+      0.9,
+      0.12
     ],
     "parts": 16
   },
   {
-    "id": "post_office_interior_extension_shell",
+    "id": "bench_tools",
+    "kind": "prop",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      -0.36,
+      0.9,
+      0.32
+    ],
+    "parts": 14
+  },
+  {
+    "id": "stall_tool_rack",
+    "kind": "prop",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      -0.7,
+      0.0,
+      0.18
+    ],
+    "parts": 12
+  },
+  {
+    "id": "stall_canopy",
     "kind": "architecture",
-    "scene_id": "post_office_interior",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      -0.1,
+      0.0,
+      -0.3
+    ],
+    "parts": 11
+  },
+  {
+    "id": "stall_left_shopfront",
+    "kind": "architecture",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      -1.4,
+      0.0,
+      -2.0
+    ],
+    "parts": 10
+  },
+  {
+    "id": "street_ground",
+    "kind": "architecture",
+    "scene_id": "shoe_repair_stall",
     "position": [
       0.0,
       0.0,
-      -2.5
+      -2.0
     ],
-    "parts": 21
+    "parts": 6
+  },
+  {
+    "id": "street_buildings_right",
+    "kind": "architecture",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      4.2,
+      0.0,
+      -6.2
+    ],
+    "parts": 13
+  },
+  {
+    "id": "shoe_repair_stall_shell",
+    "kind": "architecture",
+    "scene_id": "shoe_repair_stall",
+    "position": [
+      0.0,
+      0.0,
+      -2.0
+    ],
+    "parts": 40
   }
 ];
 
 export function shot_1_camera(frame) {
-  // Scene: post_office_exterior | Frames: [0..71]
-  // Fixed medium shot outside the rainy post office entrance; the woman in a burgundy trench coat stands centered facing sli
-  const startCamera = {"frame": 0, "position": [0.021130363951379794, 1.8166642050414255, 5.954059136566316], "target": [-0.010403197301472038, 1.1670672897467722, 1.8369127925666957], "fov": 27.685};
-  const endCamera = {"frame": 0, "position": [0.021130363951379794, 1.8166642050414255, 5.954059136566316], "target": [-0.010403197301472038, 1.1670672897467722, 1.8369127925666957], "fov": 27.685};
-  const tracked = ["postman", "woman", "messenger_bag", "umbrella"];
+  // Scene: shoe_repair_stall | Frames: [0..96]
+  // Observed shot
+  const startCamera = {"frame": 0, "position": [0.0, 1.5690216508701214, 3.4938104532125696], "target": [0.0, 1.2312, -0.18], "fov": 14};
+  const endCamera = {"frame": 0, "position": [0.0, 1.5690216508701214, 3.4938104532125696], "target": [0.0, 1.2312, -0.18], "fov": 14};
+  const tracked = [];
   return { startCamera, endCamera, tracked };
 }
 
 export function shot_2_camera(frame) {
-  // Scene: post_office_interior | Frames: [72..143]
-  // Hard cut at 3.00s to a steady over-the-shoulder angle inside the post office doorway looking diagonally past the woman t
-  const startCamera = {"frame": 72, "position": [0.85, 1.46, -2.3], "target": [-0.1, 1.18, -0.1], "fov": 38};
-  const endCamera = {"frame": 72, "position": [0.85, 1.46, -2.3], "target": [-0.1, 1.18, -0.1], "fov": 38};
-  const tracked = ["woman", "messenger_bag", "umbrella"];
+  // Scene: shoe_repair_stall | Frames: [97..216]
+  // Locked-off camera in a tight tabletop-and-chest close-up angled slightly downward over the weathered wooden workbench un
+  const startCamera = {"frame": 97, "position": [0.552867448235818, 1.3863159812471553, 0.882355384799842], "target": [-0.023447886303123222, 0.9023567218540554, 0.04702790919949329], "fov": 38.247};
+  const endCamera = {"frame": 97, "position": [0.552867448235818, 1.3863159812471553, 0.882355384799842], "target": [-0.023447886303123222, 0.9023567218540554, 0.04702790919949329], "fov": 38.247};
+  const tracked = ["old_leather_shoe", "zhou_ning", "brass_awl"];
   return { startCamera, endCamera, tracked };
 }
 

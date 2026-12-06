@@ -1,5 +1,5 @@
 {
-  "count": 12,
+  "count": 13,
   "cases": [
     {
       "case_id": "dino-museum-cuts",
@@ -12,12 +12,12 @@
       "display_name": "Shot_Transition_01"
     },
     {
-      "case_id": "kite-doorway-return",
+      "case_id": "eval23-b3-axis-hold",
       "session": "Shot Cuts & Axis Continuity",
       "display_name": "Shot_Transition_02"
     },
     {
-      "case_id": "kite-workbench-cut",
+      "case_id": "eval23-b4-cut-timing",
       "session": "Shot Cuts & Axis Continuity",
       "display_name": "Shot_Transition_03"
     },
@@ -27,19 +27,9 @@
       "display_name": "Occlusion_Identity_01"
     },
     {
-      "case_id": "e2-vestibule-cut",
+      "case_id": "eval23-a1-cobbler-pass",
       "session": "Occlusion & Subject Identity",
       "display_name": "Occlusion_Identity_02"
-    },
-    {
-      "case_id": "rain-colonnade-cut",
-      "session": "Occlusion & Subject Identity",
-      "display_name": "Occlusion_Identity_03"
-    },
-    {
-      "case_id": "rain-watch-opening",
-      "session": "Occlusion & Subject Identity",
-      "display_name": "Occlusion_Identity_04"
     },
     {
       "case_id": "rally-photo-refit",
@@ -47,12 +37,12 @@
       "display_name": "World_Structure_01"
     },
     {
-      "case_id": "kite-workshop-world",
+      "case_id": "eval23-c3-city-hopping",
       "session": "Persistent 3D World & Vehicle Orbit",
       "display_name": "World_Structure_02"
     },
     {
-      "case_id": "c2-threshold",
+      "case_id": "eval23-b5-store-cut",
       "session": "Persistent 3D World & Vehicle Orbit",
       "display_name": "World_Structure_03"
     },
@@ -60,6 +50,21 @@
       "case_id": "c5-seasons",
       "session": "Cross-Season & Time-Span Consistency",
       "display_name": "Time_Span_01"
+    },
+    {
+      "case_id": "eval23-d4-house-decay",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_02"
+    },
+    {
+      "case_id": "eval23-c4-day-night",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_03"
+    },
+    {
+      "case_id": "eval23-c5-three-seasons",
+      "session": "Cross-Season & Time-Span Consistency",
+      "display_name": "Time_Span_04"
     }
   ]
 }

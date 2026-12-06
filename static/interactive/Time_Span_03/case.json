@@ -1,21 +1,21 @@
 {
-  "case_id": "rain-watch-opening",
-  "session": "Occlusion & Subject Identity",
+  "case_id": "eval23-c4-day-night",
+  "session": "Cross-Season & Time-Span Consistency",
   "prompt": "",
   "fps": 24.0,
-  "frames": 158,
+  "frames": 289,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "64ae1e80d29017acd247d4a64767c0536ff8f5159e92d84347f971231eef9e06",
+  "threejs_sha256": "8d9d0995098b6ff15f4ddd3cf6c9ecdef70b3072b69fb82e12a366b9a219d696",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Workbench facing watchmaker",
+      "name": "Shot 1 · Rainy stone bridge day (f0)",
       "frame": 0
     },
     {
-      "name": "Cut · Overhead fern music box OTS (f62)",
-      "frame": 62
+      "name": "Cut 2 · Lit streetlamps night (f145)",
+      "frame": 145
     }
   ],
   "default_cutaway": false,
@@ -23,7 +23,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "64ae1e80d29017acd247d4a64767c0536ff8f5159e92d84347f971231eef9e06",
+      "sha256": "8d9d0995098b6ff15f4ddd3cf6c9ecdef70b3072b69fb82e12a366b9a219d696",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -43,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "4bb34d804bb363a09d7694432d53cd5d43603637cb2609afb13d156135120e00"
+      "sha256": "72c81c384f68d4f04c925f60ede0080f8693d154ad18a3bd8c7f5d5e8a7507f7"
     }
   ]
 }

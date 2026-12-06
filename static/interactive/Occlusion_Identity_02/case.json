@@ -1,21 +1,21 @@
 {
-  "case_id": "e2-vestibule-cut",
+  "case_id": "eval23-a1-cobbler-pass",
   "session": "Occlusion & Subject Identity",
-  "prompt": "Cinematic 16:9 overcast rainy-day realism with cool slate-grey ambient light, wet asphalt reflections, steady diagonal rain slanting uniformly from upper-left to lower-right, subtle warm doorway spill, and layered rain patter, footsteps, passing bus whoosh, and muted cabin hum. Rain-slicked concrete sidewalk outside an urban brick-and-glass post office with double glass entrance doors framed in dark green metal beneath a narrow awning and muted postal sign, a dark green street mailbox to the left, connecting directly through the double glass doors to post_office_interior Compact tiled entrance vestibule just inside the post office's double glass doors (connecting directly to post_office_exterior), with warm overhead light, a dark rubber rain mat, a wall notice board, blurred service counters behind, and the rainy street visible through the glass Fixed medium shot outside the rainy post office entrance; the woman in a burgundy trench coat stands centered facing slightly three-quarters toward camera with the black messenger bag on her left shoulder (screen right, worn brass buckle facing camera) and the open folding umbrella in her right hand (screen left) under diagonal rain slanting upper-left to lower-right. At 1.20s the postman enters from screen left and walks briskly across the foreground, completely occluding the woman from 1.20s to 1.90s before exiting screen right; when revealed from 1.90s to 3.00s, her coat, left-shoulder bag with brass buckle, and right-hand open umbrella remain unchanged on their original sides. Hard cut at 3.00s to a steady over-the-shoulder angle inside the post office doorway looking diagonally past the woman toward the wet glass doors and diagonal rain outside; having stepped onto the vestibule mat, she lowers and collapses the folding umbrella cleanly with her hands while keeping the black messenger bag on her left shoulder with its worn brass buckle still facing the same side toward the camera, finishing with the umbrella neatly closed at 6.00s.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 144,
+  "frames": 217,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "c1cd63ad50737e94fff6ff2434d5adb41231cc9d8003f1adab36d0a4f640c92d",
+  "threejs_sha256": "bb3b3588e2db2b798f3142515693916387899bc974d241cc64d33103cee26974",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Shot 1 · Courier occlusion pass",
+      "name": "Shot 1 · Umbrella passerby occlusion (f0)",
       "frame": 0
     },
     {
-      "name": "Cut · 180° glass vestibule OTS (f72)",
-      "frame": 72
+      "name": "Cut 2 · OTS shoe & brass awl close-up (f97)",
+      "frame": 97
     }
   ],
   "default_cutaway": false,
@@ -23,7 +23,7 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "c1cd63ad50737e94fff6ff2434d5adb41231cc9d8003f1adab36d0a4f640c92d",
+      "sha256": "bb3b3588e2db2b798f3142515693916387899bc974d241cc64d33103cee26974",
       "functions": [
         {
           "name": "shot_1_camera",
@@ -43,7 +43,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "5be6e50ae3ce7e9e763542153bf686a563656b33442fbdb6ade34ea3d08855cf"
+      "sha256": "0c1ade83f0f109b61a2ebd70b30a16a627493f989f6c5c647a66f5e0064c4dd2"
     }
   ]
 }

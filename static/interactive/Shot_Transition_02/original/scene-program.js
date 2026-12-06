@@ -2,287 +2,184 @@
 import { mountWhiteModelRuntime } from '../../vendors/code-for-movies/runtime-driver.js';
 
 export const FPS = 24;
-export const FRAMES = 288;
+export const FRAMES = 289;
 
 export const IDENTITY_COLORS = {
-  "lin-lan": "#2449FF",
-  "xiao-man": "#FFA600",
-  "swallow-kite": "#FF315C",
-  "wooden-spool": "#00C753",
-  "ivory-repair-patch": "#30b771"
+  "man_leather": "#e03460",
+  "man_workwear": "#338bed",
+  "pallet_rack_right": "#30b771",
+  "pallet_rack_left": "#e9a02b",
+  "pallet_stack_left": "#ab55db",
+  "pallet_stack_right_front": "#23aab0",
+  "pallet_stack_right_mid": "#df5940"
 };
 
 export const WORLD_SCENES = [
   {
-    "id": "workshop",
-    "kind": "scene"
-  },
-  {
-    "id": "courtyard",
+    "id": "warehouse_entrance",
     "kind": "scene"
   }
 ];
 
 export const WORLD_ENTITIES = [
   {
-    "id": "workshop-shell",
-    "kind": "architecture",
-    "scene_id": "workshop",
+    "id": "man_leather",
+    "kind": "person",
+    "scene_id": "warehouse_entrance",
     "position": [
-      0,
-      0,
-      0
+      -0.32,
+      0.02,
+      -1.38
     ],
-    "parts": 11
+    "parts": 49
   },
   {
-    "id": "workshop-window",
-    "kind": "architecture",
-    "scene_id": "workshop",
+    "id": "man_workwear",
+    "kind": "person",
+    "scene_id": "warehouse_entrance",
     "position": [
-      -2.3,
-      1.28,
-      -0.875
+      -0.12,
+      0.02,
+      1.45
     ],
-    "parts": 7
+    "parts": 49
   },
   {
-    "id": "workshop-entry",
+    "id": "ground_apron",
     "kind": "architecture",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
+    "position": [
+      -1.2,
+      0.0,
+      0.0
+    ],
+    "parts": 9
+  },
+  {
+    "id": "warehouse_facade",
+    "kind": "architecture",
+    "scene_id": "warehouse_entrance",
     "position": [
       1.4,
-      0,
-      -3
+      0.0,
+      0.0
     ],
-    "parts": 8
+    "parts": 34
   },
   {
-    "id": "porch-column",
+    "id": "roll_up_door",
     "kind": "architecture",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
     "position": [
-      1.75,
-      -0.06,
-      -4.45
+      1.26,
+      0.08,
+      0.0
     ],
-    "parts": 3
+    "parts": 27
   },
   {
-    "id": "workbench",
+    "id": "warehouse_interior",
+    "kind": "architecture",
+    "scene_id": "warehouse_entrance",
+    "position": [
+      7.9,
+      0.0,
+      0.0
+    ],
+    "parts": 29
+  },
+  {
+    "id": "pallet_rack_right",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
     "position": [
-      -1.83,
-      0,
-      -0.72
+      5.35,
+      0.08,
+      1.95
     ],
-    "parts": 7
+    "parts": 16
   },
   {
-    "id": "wall-kite-hook",
+    "id": "pallet_rack_left",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
     "position": [
-      -0.67,
-      2.06,
-      -2.88
-    ],
-    "parts": 3
-  },
-  {
-    "id": "chair-window",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -1.28,
-      0,
-      0.73
-    ],
-    "parts": 8
-  },
-  {
-    "id": "chair-carton",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.8,
-      0,
-      -2.29
-    ],
-    "parts": 8
-  },
-  {
-    "id": "packing-carton",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.76,
-      0,
-      -1.41
-    ],
-    "parts": 6
-  },
-  {
-    "id": "carton-kite",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.73,
-      0.28,
-      -1.17
-    ],
-    "parts": 6
-  },
-  {
-    "id": "packing-scissors",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -0.71,
-      0.032,
-      -1.18
-    ],
-    "parts": 4
-  },
-  {
-    "id": "bench-supplies",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -1.85,
-      0.86,
-      -0.82
-    ],
-    "parts": 8
-  },
-  {
-    "id": "lin-lan",
-    "kind": "person",
-    "scene_id": "workshop",
-    "position": [
-      0.59,
-      0,
-      -1.53
-    ],
-    "parts": 15
-  },
-  {
-    "id": "xiao-man",
-    "kind": "person",
-    "scene_id": "workshop",
-    "position": [
-      1.49,
-      0,
-      -1.62
+      6.7,
+      0.08,
+      -1.95
     ],
     "parts": 14
   },
   {
-    "id": "swallow-kite",
+    "id": "pallet_stack_left",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
     "position": [
-      0.89,
-      1.13,
-      -1.66
+      3.2,
+      0.08,
+      -1.15
     ],
-    "parts": 12
+    "parts": 14
   },
   {
-    "id": "wooden-spool",
+    "id": "pallet_stack_right_front",
     "kind": "prop",
-    "scene_id": "workshop",
+    "scene_id": "warehouse_entrance",
     "position": [
-      1.12,
-      0.92,
-      -1.76
-    ],
-    "parts": 4
-  },
-  {
-    "id": "courtyard-paving-and-walls",
-    "kind": "architecture",
-    "scene_id": "courtyard",
-    "position": [
-      0,
-      -0.06,
-      -3.1
-    ],
-    "parts": 4
-  },
-  {
-    "id": "courtyard-bench",
-    "kind": "prop",
-    "scene_id": "courtyard",
-    "position": [
-      -1.96,
-      -0.06,
-      -5.0
-    ],
-    "parts": 3
-  },
-  {
-    "id": "ivory-repair-patch",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      1.029,
-      1.109,
-      -1.529
-    ],
-    "parts": 2
-  },
-  {
-    "id": "repair-paste-brush",
-    "kind": "prop",
-    "scene_id": "workshop",
-    "position": [
-      -1.54,
-      0.86,
-      -1.46
-    ],
-    "parts": 3
-  },
-  {
-    "id": "courtyard-entry-apron",
-    "kind": "architecture",
-    "scene_id": "courtyard",
-    "position": [
-      1.38,
-      -0.06,
-      -3.99
-    ],
-    "parts": 1
-  },
-  {
-    "id": "courtyard-porch-eave",
-    "kind": "architecture",
-    "scene_id": "courtyard",
-    "position": [
-      1.45,
-      2.46,
-      -3.85
+      2.65,
+      0.08,
+      1.45
     ],
     "parts": 8
+  },
+  {
+    "id": "pallet_stack_right_mid",
+    "kind": "prop",
+    "scene_id": "warehouse_entrance",
+    "position": [
+      4.8,
+      0.08,
+      1.25
+    ],
+    "parts": 10
+  },
+  {
+    "id": "warehouse_entrance_shell",
+    "kind": "architecture",
+    "scene_id": "warehouse_entrance",
+    "position": [
+      5.5,
+      0.0,
+      0.0
+    ],
+    "parts": 40
   }
 ];
 
 export function shot_1_camera(frame) {
-  // Scene: courtyard | Frames: [0..167]
-  // 0–7 seconds. From the courtyard side, frame both women and the kite against the low brick wall and open sky. Tilt down a
-  const startCamera = {"frame": 0, "position": [-2.05, 1.62, -3.3], "target": [0.78, 1.83, -5.42], "fov": 74};
-  const endCamera = {"frame": 136, "position": [-2.05, 1.62, -3.3], "target": [0.62, 1.02, -4.86], "fov": 56};
-  const tracked = ["lin-lan", "xiao-man", "swallow-kite", "wooden-spool", "ivory-repair-patch"];
+  // Scene: warehouse_entrance | Frames: [0..96]
+  // Observed shot
+  const startCamera = {"frame": 0, "position": [-0.6849751842111785, 1.8890000000000002, -1.2685923031832342], "target": [1.26, 1.2500000000000002, 0.0], "fov": 85};
+  const endCamera = {"frame": 0, "position": [-0.6849751842111785, 1.8890000000000002, -1.2685923031832342], "target": [1.26, 1.2500000000000002, 0.0], "fov": 85};
+  const tracked = [];
   return { startCamera, endCamera, tracked };
 }
 
 export function shot_2_camera(frame) {
-  // Scene: workshop | Frames: [168..287]
-  // Hard cut at 7 seconds. Hold inside on the shared gray sill, open door and white column beyond. Both step in. Xiao Man ta
-  const startCamera = {"frame": 168, "position": [1.85, 1.52, 1.72], "target": [0.55, 1.27, -2.65], "fov": 38};
-  const endCamera = {"frame": 168, "position": [1.85, 1.52, 1.72], "target": [0.55, 1.27, -2.65], "fov": 38};
-  const tracked = ["lin-lan", "xiao-man", "swallow-kite", "wooden-spool", "ivory-repair-patch"];
+  // Scene: warehouse_entrance | Frames: [97..192]
+  // Eye-level medium close-up two-shot on a locked-off camera moved closer along the same left side of the 180-degree line, 
+  const startCamera = {"frame": 97, "position": [-2.3, 1.48, 0.035], "target": [-0.2203476695036981, 1.3507258019292827, -0.01099448206825223], "fov": 52.88431815780871};
+  const endCamera = {"frame": 97, "position": [-2.3, 1.48, 0.035], "target": [-0.2203476695036981, 1.3507258019292827, -0.01099448206825223], "fov": 52.88431815780871};
+  const tracked = ["man_leather", "man_workwear"];
+  return { startCamera, endCamera, tracked };
+}
+
+export function shot_3_camera(frame) {
+  // Scene: warehouse_entrance | Frames: [193..288]
+  // Eye-level medium two-shot on a locked-off camera returning to the exact first-shot position and angle on the left side o
+  const startCamera = {"frame": 193, "position": [-2.347137412726555, 1.1312823961654905, -0.20634261756614386], "target": [1.1662272309426323, 1.1958990907677935, -0.05531054361981794], "fov": 48.132};
+  const endCamera = {"frame": 193, "position": [-2.347137412726555, 1.1312823961654905, -0.20634261756614386], "target": [1.1662272309426323, 1.1958990907677935, -0.05531054361981794], "fov": 48.132};
+  const tracked = ["man_leather", "man_workwear"];
   return { startCamera, endCamera, tracked };
 }
 

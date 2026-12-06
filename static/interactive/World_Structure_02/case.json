@@ -1,17 +1,25 @@
 {
-  "case_id": "kite-workshop-world",
+  "case_id": "eval23-c3-city-hopping",
   "session": "Persistent 3D World & Vehicle Orbit",
-  "prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
+  "prompt": "",
   "fps": 24.0,
-  "frames": 288,
+  "frames": 289,
   "width": 960,
   "height": 540,
-  "threejs_sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
+  "threejs_sha256": "2e5e5257993065e1b50bdbcc46f60de11d812600179501d488951ee5c5953d62",
   "entry": "runtime/index.html",
   "phases": [
     {
-      "name": "Workshop continuous orbit",
+      "name": "Shot 1 · Harbor pier overlook (f0)",
       "frame": 0
+    },
+    {
+      "name": "Cut 2 · Hillside stone stairs (f97)",
+      "frame": 97
+    },
+    {
+      "name": "Cut 3 · Night street bus stop (f193)",
+      "frame": 193
     }
   ],
   "default_cutaway": false,
@@ -19,15 +27,23 @@
     {
       "name": "scene-program.js",
       "path": "original/scene-program.js",
-      "sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
+      "sha256": "2e5e5257993065e1b50bdbcc46f60de11d812600179501d488951ee5c5953d62",
       "functions": [
         {
           "name": "shot_1_camera",
           "line": 13
         },
         {
-          "name": "seek",
+          "name": "shot_2_camera",
           "line": 22
+        },
+        {
+          "name": "shot_3_camera",
+          "line": 31
+        },
+        {
+          "name": "seek",
+          "line": 40
         }
       ]
     }
@@ -35,7 +51,7 @@
   "assets": [
     {
       "path": "runtime/scene.json",
-      "sha256": "a72d015abbe95035a8fd74832581c5bca8eae8ffc4afb619f8115c29c0515ad4"
+      "sha256": "d4f1479fb05872aa224a45b349c62b7c7e41d3a657bc22211ec6ec53438571de"
     }
   ]
 }

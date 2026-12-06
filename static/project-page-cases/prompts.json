@@ -1,6 +1,6 @@
 {
   "schema": "project-page-case-prompts-v1",
-  "count": 12,
+  "count": 13,
   "items": [
     {
       "session": "Multi-Angle Museum Dinosaur Cuts",
@@ -24,22 +24,22 @@
     },
     {
       "session": "Shot Cuts & Axis Continuity",
-      "case_id": "kite-doorway-return",
+      "case_id": "eval23-b3-axis-hold",
       "display_name": "Shot_Transition_02",
-      "source_prompt": "Follow the proxy for placement, paths and framing. Keep the same soft coastal morning light, with worn wood, mottled plaster and matte paper. The Coral Swallow Kite has two tails, an old beige triangle on its own left tip and a small translucent ivory repair on its inner right wing. Keep the fine pale line attached from the Wooden Line Spool to the front bridle. Use quiet, natural gestures. 16:9, silent, with no dialogue, narration, subtitles or visible writing.",
-      "threejs_sha256": "83a199adceedc3abb6d8a81ee58429c2d8d48cc770289293e7c47b2c4ccc905c",
+      "source_prompt": "",
+      "threejs_sha256": "f783a9ba6e16731ce42cd5934e989a70d4b9567595eb3138c9ce18046a505253",
       "display_code_video_model": "output/Shot_Transition_02.mp4",
-      "display_code_video_model_sha256": "7e77b6665866338b403fc883f1eee12781bb278e7edd366c1812311f0865eb05",
+      "display_code_video_model_sha256": "9fc8ba32a6852012588b372555956372fe1a1f500d84b074bea5eba195206471",
       "interactive_source": "Shot_Transition_02/"
     },
     {
       "session": "Shot Cuts & Axis Continuity",
-      "case_id": "kite-workbench-cut",
+      "case_id": "eval23-b4-cut-timing",
       "display_name": "Shot_Transition_03",
-      "source_prompt": "A 12-second photorealistic 16:9 scene in the seaside kite workshop. Follow the proxy first for the fixed room, workbench and carton, the two performers’ positions, prop paths, and both camera compositions. Soft morning sidelight from the high window reveals worn wood, paper fibers and the weave of Lin Lan’s faded indigo apron. Xiao Man, in her mustard jacket, slides the Coral Swallow Kite toward Lin Lan, who supports the spar before recognizing the small old beige triangle on the kite’s own left tip. Hard cut at exactly 6 seconds to the tabletop. Keep the inner right wing torn and limp throughout. Xiao Man sets down the scuffed pale Wooden Line Spool. Lin Lan pauses, takes the closed scissors from the half-open carton and places them on the bench. End with all three objects at rest. Natural hands and restrained reactions. Silent storytelling with an unlettered kite and a text-free frame.",
-      "threejs_sha256": "6f8ff3f9f32c9f1a620ed129cc3a1754f4530d648404b178aee561a049dc1bec",
+      "source_prompt": "",
+      "threejs_sha256": "36ee0c8a3a9da91f43276a382f93819777ba2e3f36e1a61e250c4527893e0175",
       "display_code_video_model": "output/Shot_Transition_03.mp4",
-      "display_code_video_model_sha256": "220f78dd7cf7a7932c9354c2c0acd092b82a4cb6794b948637ec2b945b531d14",
+      "display_code_video_model_sha256": "d5453176108c552ba704cc5f8d4990de2c797d067fa71821e6dcbacb1f9f254a",
       "interactive_source": "Shot_Transition_03/"
     },
     {
@@ -54,33 +54,13 @@
     },
     {
       "session": "Occlusion & Subject Identity",
-      "case_id": "e2-vestibule-cut",
+      "case_id": "eval23-a1-cobbler-pass",
       "display_name": "Occlusion_Identity_02",
-      "source_prompt": "Cinematic 16:9 overcast rainy-day realism with cool slate-grey ambient light, wet asphalt reflections, steady diagonal rain slanting uniformly from upper-left to lower-right, subtle warm doorway spill, and layered rain patter, footsteps, passing bus whoosh, and muted cabin hum. Rain-slicked concrete sidewalk outside an urban brick-and-glass post office with double glass entrance doors framed in dark green metal beneath a narrow awning and muted postal sign, a dark green street mailbox to the left, connecting directly through the double glass doors to post_office_interior Compact tiled entrance vestibule just inside the post office's double glass doors (connecting directly to post_office_exterior), with warm overhead light, a dark rubber rain mat, a wall notice board, blurred service counters behind, and the rainy street visible through the glass Fixed medium shot outside the rainy post office entrance; the woman in a burgundy trench coat stands centered facing slightly three-quarters toward camera with the black messenger bag on her left shoulder (screen right, worn brass buckle facing camera) and the open folding umbrella in her right hand (screen left) under diagonal rain slanting upper-left to lower-right. At 1.20s the postman enters from screen left and walks briskly across the foreground, completely occluding the woman from 1.20s to 1.90s before exiting screen right; when revealed from 1.90s to 3.00s, her coat, left-shoulder bag with brass buckle, and right-hand open umbrella remain unchanged on their original sides. Hard cut at 3.00s to a steady over-the-shoulder angle inside the post office doorway looking diagonally past the woman toward the wet glass doors and diagonal rain outside; having stepped onto the vestibule mat, she lowers and collapses the folding umbrella cleanly with her hands while keeping the black messenger bag on her left shoulder with its worn brass buckle still facing the same side toward the camera, finishing with the umbrella neatly closed at 6.00s.",
-      "threejs_sha256": "c1cd63ad50737e94fff6ff2434d5adb41231cc9d8003f1adab36d0a4f640c92d",
-      "display_code_video_model": "output/Occlusion_Identity_02.mp4",
-      "display_code_video_model_sha256": "a1675ca5f53fd8b7dd9e52c9f00f0dac1621c7e9d453bc7479ed6eb05f88e0ad",
-      "interactive_source": "Occlusion_Identity_02/"
-    },
-    {
-      "session": "Occlusion & Subject Identity",
-      "case_id": "rain-colonnade-cut",
-      "display_name": "Occlusion_Identity_03",
-      "source_prompt": "Reconstruct the accepted 192-frame, 24 FPS clip as photorealistic 16:9 late-autumn dusk footage with no dialogue. Follow the proxy's overall spatial placement, framing and motion, keeping the workbench landmarks and exterior brick pillars fixed in world space. Open on Zhou Ning's navy sleeves and hands over scratched dark wood. Warm light from the chipped ivory lamp catches the Fern Music Box's worn brass edges, gold fern pattern, dark green enamel and exposed pinned cylinder. Her left palm supports the box while her right thumb and index finger wind the key, release it and gently close the lid. Hold the closed box through frame 97. Hard cut at frame 98 (4.083 s) to a cool blue lateral track. Zhou Ning walks screen-left along the sheltered flagstones with the closed box at her waist. Keep the short dark hair, work shirt and box consistent across the cut. Rain falls past the square brick pillars, with warm windows reflected in the wet courtyard. Ease the camera and her stride into a stop beside the western pillar. Hold her leftward gaze and two-handed grip through frame 191.",
-      "threejs_sha256": "4096bda43b094dde8e80c78b851c2f62cd20212a63ccb4000b8641fb4a7dbb5e",
-      "display_code_video_model": "output/Occlusion_Identity_03.mp4",
-      "display_code_video_model_sha256": "1343f2574f1de791ec1d4191ea76ee28c5c4abfa84a5ff822ff6e702d63c307b",
-      "interactive_source": "Occlusion_Identity_03/"
-    },
-    {
-      "session": "Occlusion & Subject Identity",
-      "case_id": "rain-watch-opening",
-      "display_name": "Occlusion_Identity_04",
       "source_prompt": "",
-      "threejs_sha256": "64ae1e80d29017acd247d4a64767c0536ff8f5159e92d84347f971231eef9e06",
-      "display_code_video_model": "output/Occlusion_Identity_04.mp4",
-      "display_code_video_model_sha256": "eb503a42bb16f489e2540c9adbc2e64705a5eeed8b973b1a71edadd9a7ace12c",
-      "interactive_source": "Occlusion_Identity_04/"
+      "threejs_sha256": "bb3b3588e2db2b798f3142515693916387899bc974d241cc64d33103cee26974",
+      "display_code_video_model": "output/Occlusion_Identity_02.mp4",
+      "display_code_video_model_sha256": "44ddd0a926b32a0460c0e858a494f903d5a4f7de178e7fb170a669f6d442c59a",
+      "interactive_source": "Occlusion_Identity_02/"
     },
     {
       "session": "Persistent 3D World & Vehicle Orbit",
@@ -94,22 +74,22 @@
     },
     {
       "session": "Persistent 3D World & Vehicle Orbit",
-      "case_id": "kite-workshop-world",
+      "case_id": "eval23-c3-city-hopping",
       "display_name": "World_Structure_02",
-      "source_prompt": "One continuous 12-second 16:9 shot. Follow the proxy first for workshop layout, framing and movement. Keep the bench, half-open carton and open yard door fixed. Use soft morning sidelight, worn wood, matte coral paper and naturally moving hands. Keep the kite's front readable, with its old beige triangle on its own left tip and the translucent ivory repair on its inner right wing. Show one fine pale line running from the Wooden Line Spool to the front bridle once tied. No dialogue, narration, subtitles or visible writing.",
-      "threejs_sha256": "fa55457b5a2c81ba6f6b9cf6f19545a594c872cfbf3c2b4dda4977c2b0a45a4d",
+      "source_prompt": "",
+      "threejs_sha256": "2e5e5257993065e1b50bdbcc46f60de11d812600179501d488951ee5c5953d62",
       "display_code_video_model": "output/World_Structure_02.mp4",
-      "display_code_video_model_sha256": "0b5ad900568beb9edf21ebc595b225a2a2f1619ae8bac8535c40eb350237ab0f",
+      "display_code_video_model_sha256": "72478342e4121bdbd0eab00e61be092742b18ad69dcae91d8f8d8884e9da734f",
       "interactive_source": "World_Structure_02/"
     },
     {
       "session": "Persistent 3D World & Vehicle Orbit",
-      "case_id": "c2-threshold",
+      "case_id": "eval23-b5-store-cut",
       "display_name": "World_Structure_03",
-      "source_prompt": "16:9 naturalistic coastal daylight cinema; cool shaded workshop interior opening onto bright seaside sunlight, weathered wood, peeling limewash and brick textures, quiet interior ambiance transitioning to gentle sea breeze and distant surf. Open coastal courtyard directly connected to the old workshop at the shared wooden back door and gray stone threshold; the door opens outward to the right toward the same peeling whitewashed porch pillar standing under the eaves on the right, a wooden bench sits flush against the left courtyard wall, and a low weathered brick wall runs straight ahead overlooking the wide open sea and sky. Steady side-angle courtyard camera looking obliquely forward past the doorway toward the low brick wall and wide open sea and sky, with the same peeling whitewashed porch pillar on the right edge of frame, the wooden bench along the left courtyard wall, the same gray stone threshold directly behind the woman's feet, and the same back door standing open outward to the right in the matching direction. Still carrying the small wooden box, the woman finishes clearing the threshold, takes a few unhurried steps into the sunlit courtyard, and pauses facing the low brick wall and open sea.",
-      "threejs_sha256": "a1329dda0436ebaa3227d898965e71376b10f91ea46169a9ad020ca72b173dac",
+      "source_prompt": "",
+      "threejs_sha256": "64058c480ad11adc06580bce3717f9c66272da28606546dea27fc5a973854a8a",
       "display_code_video_model": "output/World_Structure_03.mp4",
-      "display_code_video_model_sha256": "d6419bafa962367cb702b8cca2e20adcf4e5af13e29e278fa634909c88ca0f6c",
+      "display_code_video_model_sha256": "f549bc6acc17a047bdf919f896a2399177c824fb19fd4d034da429485a6afae0",
       "interactive_source": "World_Structure_03/"
     },
     {
@@ -121,6 +101,36 @@
       "display_code_video_model": "output/Time_Span_01.mp4",
       "display_code_video_model_sha256": "5c226787d91baf34464f98fe456782a84483aea96949ad741e3f2c5639828ad1",
       "interactive_source": "Time_Span_01/"
+    },
+    {
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "eval23-d4-house-decay",
+      "display_name": "Time_Span_02",
+      "source_prompt": "",
+      "threejs_sha256": "a9ba0ae616a5d192243bedf68585ba6a1065442d4142e8341d3fa2dacf06e51b",
+      "display_code_video_model": "output/Time_Span_02.mp4",
+      "display_code_video_model_sha256": "119597a9314e4f0745766496b3a8701560959c8d6f94b8ff2fbe837b26fdd06f",
+      "interactive_source": "Time_Span_02/"
+    },
+    {
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "eval23-c4-day-night",
+      "display_name": "Time_Span_03",
+      "source_prompt": "",
+      "threejs_sha256": "8d9d0995098b6ff15f4ddd3cf6c9ecdef70b3072b69fb82e12a366b9a219d696",
+      "display_code_video_model": "output/Time_Span_03.mp4",
+      "display_code_video_model_sha256": "0ebecdd43d00ab58be2d4468d7ab7f1d721c003d0060c52c9f0424247662d559",
+      "interactive_source": "Time_Span_03/"
+    },
+    {
+      "session": "Cross-Season & Time-Span Consistency",
+      "case_id": "eval23-c5-three-seasons",
+      "display_name": "Time_Span_04",
+      "source_prompt": "",
+      "threejs_sha256": "6487109553a09a618792102e2a1c95663394ea350b204be9678ff4d9db68cb40",
+      "display_code_video_model": "output/Time_Span_04.mp4",
+      "display_code_video_model_sha256": "bfff6d16b3300e7e8be2ae40196778586f6555607d5229388571fc834c6a5ef6",
+      "interactive_source": "Time_Span_04/"
     }
   ]
 }
