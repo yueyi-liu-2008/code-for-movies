@@ -5,15 +5,15 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Interactive Studio | Code for Movies</title>
-<meta content="Enter a prompt to plan multi-shot cuts and generate a short film clip up to 30 seconds." name="description"/>
+<meta content="Enter a prompt to plan multi-shot cuts and generate a cinematic multi-shot clip." name="description"/>
 <meta content="Interactive Studio | Code for Movies" property="og:title"/>
-<meta content="Enter a prompt to plan multi-shot cuts and generate a short film clip up to 30 seconds." property="og:description"/>
+<meta content="Enter a prompt to plan multi-shot cuts and generate a cinematic multi-shot clip." property="og:description"/>
 <meta content="website" property="og:type"/>
 <link href="static/css/style.css?v=separate-gallery-4" rel="stylesheet"/>
 <link href="static/css/section-atmospheres.css?v=abstract-1" rel="stylesheet"/>
 <link href="static/css/custom-layout.css?v=8" rel="stylesheet"/>
 <link href="static/css/local-fonts.css" rel="stylesheet"/>
-<link href="static/css/studio.css?v=85a8690f" rel="stylesheet"/>
+<link href="static/css/studio.css?v=83aa5c28" rel="stylesheet"/>
 </head>
 <body>
 <main class="studio-shell">
@@ -31,7 +31,7 @@
 </div>
 </div>
 <h1 class="studio-title">Interactive Studio</h1>
-<p class="studio-subtitle">Describe a scene in any language. Our director automatically decides clip duration (up to 30s), plans coherent shot cuts, and synthesizes your multi-shot clip.</p>
+<p class="studio-subtitle">Describe a scene in any language. Our director automatically plans coherent shot cuts and pacing, then synthesizes your multi-shot film clip.</p>
 </div>
 </header>
 </div>
@@ -49,14 +49,6 @@
 </div>
 
 <div class="studio-options-row">
-<div>
-<div class="studio-field-label"><span>Aspect Ratio</span></div>
-<div class="studio-pill-row" style="margin-top:0">
-<button aria-pressed="true" class="studio-choice-btn" data-ratio-choice="16:9" type="button">16:9</button>
-<button aria-pressed="false" class="studio-choice-btn" data-ratio-choice="9:16" type="button">9:16</button>
-<button aria-pressed="false" class="studio-choice-btn" data-ratio-choice="1:1" type="button">1:1</button>
-</div>
-</div>
 <label class="studio-audio-toggle">
 <input checked="" id="studio-audio" type="checkbox"/>
 <span>Generate Audio</span>
@@ -94,12 +86,12 @@
 <div class="studio-placeholder" id="studio-placeholder">
 <div class="studio-spinner" hidden="" id="studio-spinner"></div>
 <strong id="studio-placeholder-title">Ready to Direct Your Scene</strong>
-<p id="studio-placeholder-desc">Enter a prompt or pick an example — shot cuts and clip duration (up to 30s) are planned automatically.</p>
+<p id="studio-placeholder-desc">Enter a prompt or pick an example — shot cuts and pacing are planned automatically.</p>
 </div>
 </div>
 
 <div class="studio-video-toolbar">
-<span class="studio-video-meta" id="studio-video-meta">Auto duration · ≤ 30s</span>
+<span class="studio-video-meta" id="studio-video-meta">Ready</span>
 <a class="studio-download-btn" download="" hidden="" href="#" id="studio-download-btn">Download MP4</a>
 </div>
 
@@ -124,6 +116,6 @@
 </footer>
 </main>
 <script src="static/js/section-atmospheres.js?v=section-order-4" type="module"></script>
-<script src="static/js/studio.js?v=9f6e6ab3" type="module"></script>
+<script src="static/js/studio.js?v=40e62ca7" type="module"></script>
 </body>
 </html>

@@ -221,11 +221,10 @@
 }
 
 .studio-options-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: end;
-  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 16px;
 }
 
 .studio-audio-toggle {

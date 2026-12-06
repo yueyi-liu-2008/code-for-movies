@@ -217,8 +217,9 @@ const historySection = document.getElementById('studio-history-section');
 const historyGrid = document.getElementById('studio-history-grid');
 const examplesHost = document.getElementById('studio-examples');
 
+const FIXED_RATIO = '16:9';
+
 let apiBase = resolveApiBase();
-let activeRatio = '16:9';
 let activeShots = [];
 let activeAbortController = null;
 let elapsedTimer = null;
@@ -258,13 +259,6 @@ function setSteps(planState, renderState) {
   stepRenderPill.dataset.state = renderState;
 }
 
-function syncRatioUI(ratio) {
-  activeRatio = ratio;
-  document.querySelectorAll('[data-ratio-choice]').forEach((btn) => {
-    btn.setAttribute('aria-pressed', btn.dataset.ratioChoice === ratio ? 'true' : 'false');
-  });
-}
-
 async function checkHealth() {
   statusBadge.dataset.state = 'checking';
   statusText.textContent = 'Checking service…';
@@ -273,7 +267,7 @@ async function checkHealth() {
     const data = await res.json();
     if (res.ok && data?.ok) {
       statusBadge.dataset.state = 'ok';
-      statusText.textContent = 'Service Connected · ≤ 30s';
+      statusText.textContent = 'Service Connected';
       return true;
     }
     statusBadge.dataset.state = 'error';
@@ -561,17 +555,15 @@ async function handleSubmit(event) {
   downloadBtn.hidden = true;
   placeholder.hidden = false;
   spinner.hidden = false;
-  videoFrame.dataset.ratio = activeRatio;
+  videoFrame.dataset.ratio = FIXED_RATIO;
   placeholderTitle.textContent = 'Planning Cinematic Cuts';
-  placeholderDesc.textContent = 'Our director is planning shot transitions, timing (≤ 30s), and continuity cues…';
-  videoMeta.textContent = `${activeRatio} · Planning cuts & duration…`;
+  placeholderDesc.textContent = 'Our director is planning shot transitions, pacing, and continuity cues…';
+  videoMeta.textContent = `${FIXED_RATIO} · Planning cuts…`;
   setSteps('active', 'pending');
   storyboardWrap.hidden = true;
 
   const normPrompt = normalizePromptText(prompt);
-  const matchedExample = activeRatio === '16:9'
-    ? EXAMPLES.find((ex) => normalizePromptText(ex.prompt) === normPrompt)
-    : null;
+  const matchedExample = EXAMPLES.find((ex) => normalizePromptText(ex.prompt) === normPrompt) || null;
 
   try {
     if (matchedExample) {
@@ -585,7 +577,7 @@ async function handleSubmit(event) {
       signal,
       body: JSON.stringify({
         prompt,
-        ratio: activeRatio,
+        ratio: FIXED_RATIO,
         generate_audio: Boolean(audioToggle.checked),
       }),
     });
@@ -604,7 +596,7 @@ async function handleSubmit(event) {
         task_id: data.task_id,
         prompt,
         duration: data.duration,
-        ratio: data.ratio || activeRatio,
+        ratio: FIXED_RATIO,
         storyboard: data.storyboard,
       },
       signal
@@ -626,7 +618,6 @@ async function handleSubmit(event) {
 
 function init() {
   endpointInput.value = apiBase;
-  syncRatioUI(activeRatio);
   promptCount.textContent = `${promptInput.value.length} / 2000`;
 
   EXAMPLES.forEach((ex) => {
@@ -637,7 +628,6 @@ function init() {
     chip.addEventListener('click', () => {
       promptInput.value = ex.prompt;
       promptCount.textContent = `${promptInput.value.length} / 2000`;
-      syncRatioUI(ex.ratio);
       showError('');
     });
     examplesHost.append(chip);
@@ -645,10 +635,6 @@ function init() {
 
   promptInput.addEventListener('input', () => {
     promptCount.textContent = `${promptInput.value.length} / 2000`;
-  });
-
-  document.querySelectorAll('[data-ratio-choice]').forEach((btn) => {
-    btn.addEventListener('click', () => syncRatioUI(btn.dataset.ratioChoice));
   });
 
   endpointSaveBtn.addEventListener('click', () => {
