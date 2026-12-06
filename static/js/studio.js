@@ -267,7 +267,7 @@ async function checkHealth() {
     const data = await res.json();
     if (res.ok && data?.ok) {
       statusBadge.dataset.state = 'ok';
-      statusText.textContent = 'Service Connected';
+      statusText.textContent = data.circuit_open ? 'Demo Only · 额度已达上限' : 'Service Connected';
       return true;
     }
     statusBadge.dataset.state = 'error';
@@ -583,7 +583,10 @@ async function handleSubmit(event) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data?.error || `Generation request failed (${res.status})`);
+      const apiErr = new Error(data?.error || `Generation request failed (${res.status})`);
+      apiErr.code = data?.code;
+      apiErr.status = res.status;
+      throw apiErr;
     }
 
     renderStoryboard(data.storyboard);
@@ -605,10 +608,17 @@ async function handleSubmit(event) {
     if (err?.name !== 'AbortError') {
       spinner.hidden = true;
       placeholder.hidden = false;
-      placeholderTitle.textContent = 'Generation Interrupted';
-      placeholderDesc.textContent = err?.message || 'Unable to complete generation.';
       setSteps('idle', 'idle');
-      showError(err?.message || 'Unable to generate video.');
+      if (err?.code === 'QUOTA_EXCEEDED' || err?.status === 402) {
+        placeholderTitle.textContent = '您的额度不足';
+        placeholderDesc.textContent = '新视频生成已触发熔断保护，您仍可点击上方预设示例体验现成演示。';
+        videoMeta.textContent = '您的额度不足';
+        showError(err?.message || '您的额度不足');
+      } else {
+        placeholderTitle.textContent = 'Generation Interrupted';
+        placeholderDesc.textContent = err?.message || 'Unable to complete generation.';
+        showError(err?.message || 'Unable to generate video.');
+      }
     }
   } finally {
     generateBtn.disabled = false;
