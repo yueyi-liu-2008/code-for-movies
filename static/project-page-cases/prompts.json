@@ -97,7 +97,7 @@
       "case_id": "c5-seasons",
       "display_name": "Time_Span_01",
       "source_prompt": "",
-      "threejs_sha256": "a6b0b8ca53a8958eb3c136abc7b57d2a3defdf81071b35f7451f5badbbe6b993",
+      "threejs_sha256": "d5b01deeb23a359aae48e1ea34b51b36192610a0e42aadbbb98d4c933bdc7ac5",
       "display_code_video_model": "output/Time_Span_01.mp4",
       "display_code_video_model_sha256": "e2e42984fc9e11f43aacc13f95962ccf096220c4e0841ab628c6a0b2551f4c4d",
       "interactive_source": "Time_Span_01/"

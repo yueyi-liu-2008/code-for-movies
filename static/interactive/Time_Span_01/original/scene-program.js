@@ -25,7 +25,7 @@ export const WORLD_ENTITIES = [
       0.0,
       0.0
     ],
-    "parts": 73
+    "parts": 62
   },
   {
     "id": "street_sidewalk",

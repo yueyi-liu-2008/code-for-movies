@@ -1,38 +1,38 @@
 {
   "architectural-cinematics|dino-museum-cuts||": {
-    "src": "static/images/first-frames-native/Museum_Dino_01.webp"
+    "src": "static/images/first-frames-native/Museum_Dino_01.webp?v=f37e784a"
   },
   "shot-transitions|ferry-v9-cut||": {
-    "src": "static/images/first-frames-native/Shot_Transition_01.webp"
+    "src": "static/images/first-frames-native/Shot_Transition_01.webp?v=a15dbfeb"
   },
   "shot-transitions|eval23-b3-axis-hold||": {
-    "src": "static/images/first-frames-native/Shot_Transition_02.webp"
+    "src": "static/images/first-frames-native/Shot_Transition_02.webp?v=242abe16"
   },
   "shot-transitions|eval23-b4-cut-timing||": {
-    "src": "static/images/first-frames-native/Shot_Transition_03.webp"
+    "src": "static/images/first-frames-native/Shot_Transition_03.webp?v=7d229b24"
   },
   "occlusion-consistency|rain-corridor-cut||": {
-    "src": "static/images/first-frames-native/Occlusion_Identity_01.webp"
+    "src": "static/images/first-frames-native/Occlusion_Identity_01.webp?v=009a7ee7"
   },
   "occlusion-consistency|eval23-a1-cobbler-pass||": {
-    "src": "static/images/first-frames-native/Occlusion_Identity_02.webp"
+    "src": "static/images/first-frames-native/Occlusion_Identity_02.webp?v=9b9cc6c4"
   },
   "world-structure|rally-photo-refit||": {
-    "src": "static/images/first-frames-native/World_Structure_01.webp"
+    "src": "static/images/first-frames-native/World_Structure_01.webp?v=3f9efe6d"
   },
   "world-structure|eval23-c3-city-hopping||": {
-    "src": "static/images/first-frames-native/World_Structure_02.webp"
+    "src": "static/images/first-frames-native/World_Structure_02.webp?v=e49bd1fd"
   },
   "world-structure|eval23-b5-store-cut||": {
-    "src": "static/images/first-frames-native/World_Structure_03.webp"
+    "src": "static/images/first-frames-native/World_Structure_03.webp?v=9305a265"
   },
   "long-horizon-style|c5-seasons||": {
-    "src": "static/images/first-frames-native/Time_Span_01.webp"
+    "src": "static/images/first-frames-native/Time_Span_01.webp?v=6d6b0e1f"
   },
   "long-horizon-style|eval23-d4-house-decay||": {
-    "src": "static/images/first-frames-native/Time_Span_02.webp"
+    "src": "static/images/first-frames-native/Time_Span_02.webp?v=1ba51a17"
   },
   "long-horizon-style|eval23-c4-day-night||": {
-    "src": "static/images/first-frames-native/Time_Span_03.webp"
+    "src": "static/images/first-frames-native/Time_Span_03.webp?v=15103122"
   }
 }
