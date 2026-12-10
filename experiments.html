@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code for Movies — 实验演进与多版本迭代汇报</title>
+  <meta name="description" content="Code for Movies 从 Three.js 几何白模到 MuJoCo V20 全物理仿真、闭环物理导演、全量外观库与两层白模遵循契约的 6 轮核心实验迭代汇报与实测对比视频。" />
+  <link rel="stylesheet" href="static/css/local-fonts.css" />
+  <link rel="stylesheet" href="static/css/experiments.css?v=v20-1" />
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-back" href="index.html">← Code for Movies 主页</a>
+      <nav class="nav-pills" aria-label="迭代快速跳转">
+        <a class="nav-pill" href="#iter-1">Iter 1 · Baseline</a>
+        <a class="nav-pill" href="#iter-2">Iter 2 · MuJoCo V4</a>
+        <a class="nav-pill" href="#iter-3">Iter 3 · 拟人熊 &amp; V18</a>
+        <a class="nav-pill" href="#iter-4">Iter 4 · V19 双向升级</a>
+        <a class="nav-pill" href="#iter-5">Iter 5 · H3对比 &amp; 外观库</a>
+        <a class="nav-pill nav-latest" href="#iter-6">Iter 6 · V20 最新</a>
+        <a class="nav-pill" href="#metrics">量化总表</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">PIPELINE ITERATION LOG · V0 → V20 · 2026.12</div>
+      <h1>Code for Movies 实验演进汇报</h1>
+      <p class="hero-sub">
+        完整记录流水线从早期 <strong>Three.js 纯几何白模</strong> 演进至 <strong>MuJoCo V20 全物理仿真 + 闭环物理导演 + 全量跨段外观库 + 两层白模遵循契约</strong> 的 6 轮迭代过程：每一版暴露的真实缺点、底层代码改造，以及未剪辑实测对比视频。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#iter-6">直接看最新 V20 对比结果 ↓</a>
+        <a class="btn" href="https://github.com/yueyi-liu-2008/code-for-movies-code" target="_blank" rel="noopener noreferrer">GitHub 最新流水线代码 ↗</a>
+        <a class="btn" href="index.html">返回项目展示页</a>
+      </div>
+
+      <!-- Verified KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">白模物理引擎版本</div>
+          <div class="kpi-val">Three.js → <span class="up">MuJoCo V20</span></div>
+          <div class="kpi-note">6 轮核心架构迭代（PROXY_VERSION = 20）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">未见 5 故事审片通过率</div>
+          <div class="kpi-val">31.6% → <span class="up">47.4%</span></div>
+          <div class="kpi-note">V18 (6/19) → V19 全量外观库 (9/19)，D01 达 4/4</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">B01 重点案例三轮跃升</div>
+          <div class="kpi-val">1/4 → 2/4 → <span class="up">3/4</span></div>
+          <div class="kpi-note">V20 Seg3 物理全零异常且一次审片通过</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">跨段角色/道具外观库</div>
+          <div class="kpi-val">1 张 → <span class="up">3–5 张直传</span></div>
+          <div class="kpi-note">修复 4 处参考图被静默剥离的历史 Bug</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Stage Interactive Roadmap -->
+  <section class="roadmap-section" aria-label="演进路线图">
+    <div class="container">
+      <div class="roadmap-grid">
+        <a class="roadmap-step" href="#iter-1">
+          <span class="roadmap-tag">ITER 01 · BASELINE</span>
+          <span class="roadmap-title">Three.js 纯几何白模</span>
+          <span class="roadmap-desc">无物理引擎，存在穿模/悬浮/光影干扰与真人审核拦截</span>
+        </a>
+        <a class="roadmap-step" href="#iter-2">
+          <span class="roadmap-tag">ITER 02 · MUJOCO V4</span>
+          <span class="roadmap-title">完整 MuJoCo + 闭环导演</span>
+          <span class="roadmap-desc">引入 mj_step、IK/步态、取消光影阴影、视频回检闭环</span>
+        </a>
+        <a class="roadmap-step" href="#iter-3">
+          <span class="roadmap-tag">ITER 03 · V18 BEAR</span>
+          <span class="roadmap-title">拟人熊 + 面部朝向标识</span>
+          <span class="roadmap-desc">消除平台人脸误判，白模面罩/胸斑区分正背面</span>
+        </a>
+        <a class="roadmap-step" href="#iter-4">
+          <span class="roadmap-tag">ITER 04 · V19 TWO-WAY</span>
+          <span class="roadmap-title">流畅行走 + 两层遵循契约</span>
+          <span class="roadmap-desc">白模步态/防飞出 + 视频模型自然化细微手物接触</span>
+        </a>
+        <a class="roadmap-step" href="#iter-5">
+          <span class="roadmap-tag">ITER 05 · H3 &amp; ID-LIB</span>
+          <span class="roadmap-title">后端对比 + 全量外观库</span>
+          <span class="roadmap-desc">对比 Metaso H3 与 Seedance 2.5，打通跨镜头外观库</span>
+        </a>
+        <a class="roadmap-step is-latest" href="#iter-6">
+          <span class="roadmap-tag">ITER 06 · V20 LATEST</span>
+          <span class="roadmap-title">真实接触门控 + 几何清洗</span>
+          <span class="roadmap-desc">消灭隔空吸物、自动递物 IK、修复畸形包带与粗脖</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+
+    <!-- ==================== ITERATION 1 ==================== -->
+    <article class="iteration-card" id="iter-1">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 1</span>
+            <span class="badge badge-date">Baseline · Three.js V0–V3</span>
+            <span class="badge badge-warn">起点问题诊断</span>
+          </div>
+          <h2 class="iter-title">起点基线：Three.js 关键帧几何白模（无物理引擎）</h2>
+          <p class="iter-summary">
+            第一版流水线由 LLM 直接生成 Three.js 场景脚本并按关键帧线性插值渲染白模，在 15 条 Movie Bench 抽样故事上跑通了完整多镜头生成，但也集中暴露了纯几何渲染在物理合理性与交互上的瓶颈。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 暴露的核心缺点</div>
+          <ul class="triad-list">
+            <li><strong>无真实物理引擎计算</strong>：道具与人物仅靠插值移动，频繁出现穿家具、书本卡进肩膀、水壶砸翻椅子、角色重心前倾像要摔倒。</li>
+            <li><strong>抓取位置不准 / 悬浮</strong>：手部没有逆运动学（IK）贴合目标，包袋与书本经常悬空或与身体穿透。</li>
+            <li><strong>光影与暗调渲染干扰</strong>：硬阴影条纹和过暗环境光（如洗衣房夜戏）遮蔽白模轮廓，干扰视频模型识别几何。</li>
+            <li><strong>平台人脸审核拦截</strong>：真人角色在特写/多机位下频繁触发审核误判，15 题中有 4 题中断（如 <code>D05</code> 卡死在第 1 段）。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 基线与过渡尝试（Three.js V2 / V3）</div>
+          <ul class="triad-list">
+            <li>先在 Three.js 内尝试用几何规则补丁（<code>proxy_physics.py</code> 碰撞避障、步态循环 <code>walk-cycle.js</code>、手部接触吸附 <code>hand-contact.js</code>）做静态修正。</li>
+            <li>发现仅靠 Three.js 几何规则难以同时约束重力、多物体碰撞、手推车轮地支撑与球体弹跳，决定调研并迁移到<strong>可编程物理仿真引擎 MuJoCo</strong>。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/web/white-model.js" target="_blank" rel="noopener noreferrer">web/white-model.js</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/proxy_physics.py" target="_blank" rel="noopener noreferrer">proxy_physics.py</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测诊断结论</div>
+          <ul class="triad-list">
+            <li>15 条抽样任务中完成 11 条成片，4 条被真人审核中断；已完成的 5 条核心对比题（<code>A01/A03/B09/C02/D05</code>）成片率 <code>4/5</code>、段通过率 <code>53%</code>。</li>
+            <li>证实了 <strong>“纯 Three.js 插值无法替代真实物理求解”</strong>，直接促成 Iteration 2 向完整版 MuJoCo 的全面迁移。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="next-driver">
+        <strong>驱动下一版的核心结论 →</strong> 必须在流水线底层接入完整版 <code>MuJoCo mj_step</code> 刚体物理引擎，同时去掉干扰白模判读的光线阴影，并让 LLM 真正通过物理反馈闭环修正动作。
+      </div>
+    </article>
+
+    <!-- ==================== ITERATION 2 ==================== -->
+    <article class="iteration-card" id="iter-2">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 2</span>
+            <span class="badge badge-date">MuJoCo V1 → V4 闭环物理导演</span>
+            <span class="badge badge-good">物理引擎全面落地</span>
+          </div>
+          <h2 class="iter-title">迁移至完整版 MuJoCo（mj_step）+ LLM 闭环物理导演与视频回检</h2>
+          <p class="iter-summary">
+            彻底将白模后端从 Three.js 迁移至 MuJoCo，开启真实接触力与重力仿真；针对引入物理后一度出现的“动作僵硬、被卡住、搬动桌子、乱扔篮子、篮球缺物理特性”等问题，连续迭代到 MuJoCo V4 并补齐渲染视频回检闭环。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 解决的具体缺点</div>
+          <ul class="triad-list">
+            <li><strong>无物理碰撞 → 初期物理动作怪异</strong>：刚接入 MuJoCo 时出现角色被桌椅卡死、无意搬动重家具、手推车乱扔篮子等问题。</li>
+            <li><strong>光线阴影干扰</strong>：去掉强烈定向阴影与过暗环境，改为均匀高亮哑光白模照明。</li>
+            <li><strong>篮球等特殊道具缺少物理属性</strong>：篮球原被当普通刚体方块处理，形状与弹性均失真。</li>
+            <li><strong>审核只看数值不看画面</strong>：旧闭环未读取渲染出的白模视频，导致“指标看着还行但画面很怪”。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 底层核心改动</div>
+          <ul class="triad-list">
+            <li>新建 <code>mujoco_engine.py</code>：完整编译场景与关节化人体至 MJCF，运行 <code>mj_step</code> 接触仿真、阻尼最小二乘 Jacobian 手臂 IK、预置精细动作组合库、真实球体弹性与轮车支撑约束。</li>
+            <li>新建 <code>mujoco_agent.py</code> 与 <code>mujoco-director.md</code>：LLM 物理交互导演根据穿模/卡阻/抓握误差自动调用工具重调姿态与路径。</li>
+            <li>新建 <code>proxy_visual_review.py</code>：强制每轮物理修复后渲染 24 FPS 视频抽帧，由多模态审核员真实观看视频画面后才放行。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/mujoco_engine.py" target="_blank" rel="noopener noreferrer">mujoco_engine.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/mujoco_agent.py" target="_blank" rel="noopener noreferrer">mujoco_agent.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/proxy_visual_review.py" target="_blank" rel="noopener noreferrer">proxy_visual_review.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/instructions/mujoco-director.md" target="_blank" rel="noopener noreferrer">mujoco-director.md</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测结果</div>
+          <ul class="triad-list">
+            <li>在全部 11 条历史完整故事 + 4 条中断片段上重渲 MuJoCo V4 白模并逐条回检，穿模、无故拖家具、暗调光影干扰与卡死问题显著消除。</li>
+            <li><code>A01</code> 双手稳抱绿书不穿肩，<code>A03</code> 推车与篮子接触稳定且画面明晰，<code>B09</code> 篮球恢复球体弹跳，<code>B10</code> 人物比例与走坐路径恢复正常。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-block-title">
+        <span>🎬 实测对比视频（左：原始 Three.js 白模 ｜ 右：MuJoCo V4 完整物理 + IK + 闭环导演）</span>
+        <span class="video-hint">点击任意视频播放，自动互斥暂停其他视频</span>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter2_A01_orig_vs_mujoco_v4.jpg" src="static/experiments/videos/iter2_A01_orig_vs_mujoco_v4.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">A01 · 图书馆还书与挎包</span>
+              <span class="video-tag tag-compare">Three.js vs MuJoCo V4 · 17.1s</span>
+            </div>
+            <p class="video-desc">旧版绿书穿进右肩且硬阴影杂乱；MuJoCo V4 改为均匀无阴影白模，双手自然捧书并稳妥携带蓝色托特包穿过书架走廊。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter2_B10_orig_vs_mujoco_v4.jpg" src="static/experiments/videos/iter2_B10_orig_vs_mujoco_v4.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">B10 · 木工坊工作台走动与操作</span>
+              <span class="video-tag tag-compare">Three.js vs MuJoCo V4 · 23.2s</span>
+            </div>
+            <p class="video-desc">彻底消除旧版人物局部畸形放大与搬桌穿模问题，物理导演修正工台避障与站姿距离。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter2_A03_orig_vs_mujoco_v4.jpg" src="static/experiments/videos/iter2_A03_orig_vs_mujoco_v4.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">A03 · 洗衣房手推车与洗衣篮</span>
+              <span class="video-tag tag-compare">Three.js vs MuJoCo V4 · 22.2s</span>
+            </div>
+            <p class="video-desc">消除旧版黑蓝夜光遮蔽视野与乱扔篮子故障，角色俯身拾篮、推车轮地支撑与走道遮挡通行稳定。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter2_B09_orig_vs_mujoco_v4.jpg" src="static/experiments/videos/iter2_B09_orig_vs_mujoco_v4.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">B09 · 院子半场篮球</span>
+              <span class="video-tag tag-compare">Three.js vs MuJoCo V4 · 18.1s</span>
+            </div>
+            <p class="video-desc">补齐球体碰撞外形、重力与弹跳物理特性，投篮与持球轨迹更符合直觉。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-driver">
+        <strong>驱动下一版的核心问题 →</strong> 真人评测仍容易被视频平台审核误拦截（4 题中断）；同时白模圆头缺少前后脸部朝向标记，视频模型容易把角色画反且不够严格遵循白模机位。
+      </div>
+    </article>
+
+    <!-- ==================== ITERATION 3 ==================== -->
+    <article class="iteration-card" id="iter-3">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 3</span>
+            <span class="badge badge-date">V18 · Bear Characters + Orientation</span>
+            <span class="badge badge-accent">端到端 Seedance 2.5 闭环</span>
+          </div>
+          <h2 class="iter-title">拟人直立熊角色体系 + 清晰面部朝向标记 + 强化白模遵循</h2>
+          <p class="iter-summary">
+            为彻底规避平台真人审核误判并解决人物正背面翻转问题，将评测角色统一为直立行走的拟人熊，在白模头部与前胸雕刻高对比度朝向标识，并在 5 个已测故事 + 5 个全新未见故事上跑通 Seedance 2.5 Flash 闭环。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 解决的具体缺点</div>
+          <ul class="triad-list">
+            <li><strong>真人人脸敏感误拦截</strong>：历史评测中 <code>D05</code> 等故事在第 1 段即遭风控阻断，无法测完长镜头连续性。</li>
+            <li><strong>正背面朝向模糊</strong>：旧版纯色球形人偶头无明显五官差异，视频模型经常把背对镜头画成面对镜头。</li>
+            <li><strong>视频模型偏离白模机位</strong>：早期提示词对“遵循白模机位、视角高度与人物站位”强调不足。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 底层核心改动</div>
+          <ul class="triad-list">
+            <li>在 <code>mujoco_engine.py</code> 中为所有角色人偶加入高对比度<strong>朝向特征</strong>：亮白面罩、凸起白吻部、深色眉眼、白内耳与胸前白斑（纯色一侧明确代表背面）。</li>
+            <li>在 <code>ark-guided.md</code>、<code>opening_seed.py</code> 与 <code>prompt-refine.md</code> 写入 <code>ORIENTATION DECODING RULE</code>，明确告知视频模型如何解码人偶朝向并严格锁定机位。</li>
+            <li>先在 5 条已测题（<code>A01/A03/B09/C02/D05</code>）验证，随后在 5 条全新未见题（<code>A02/B01/C01/D01/E01</code>）跑通完整端到端闭环。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/opening_seed.py" target="_blank" rel="noopener noreferrer">opening_seed.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/instructions/ark-guided.md" target="_blank" rel="noopener noreferrer">instructions/ark-guided.md</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测结果</div>
+          <ul class="triad-list">
+            <li><strong>已测 5 题（含曾被拦截的 D05）</strong>：成片率 <strong>5/5 (100%)</strong>，段审片通过率从 53% 提升至 <strong>70.6% (12/17)</strong>，<code>D05</code> 实现 <strong>3/3 全通过</strong>。</li>
+            <li><strong>未见 5 新题（V18 基线）</strong>：5/5 跑通，审片通过率 <code>6/19 (31.6%)</code>，成功定位出下一阶段最关键的 3 个真问题。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-block-title">
+        <span>🎬 实测视频（白模朝向清晰度 · D05 解封全通 · 未见新题 E01 V18 基线）</span>
+      </div>
+      <div class="video-grid cols-3">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter3_bear_orientation_c02_sbs.jpg" src="static/experiments/videos/iter3_bear_orientation_c02_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">C02 · 熊头朝向解码与强遵循</span>
+              <span class="video-tag">V18 SBS · 6.0s</span>
+            </div>
+            <p class="video-desc">白模面罩、白吻与胸前白斑清晰指明正面朝向，成片精准保持正面摊主视角与空间位置。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter3_D05_bear_seedance_sbs.jpg" src="static/experiments/videos/iter3_D05_bear_seedance_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">D05 · 书法家（从中断到 3/3 全通）</span>
+              <span class="video-tag tag-pass">3/3 PASS · 18.0s</span>
+            </div>
+            <p class="video-desc">原真人版在第 1 段即被审核拦截；替换为拟人熊后顺利跑完全部 3 段并通过所有跨镜头一致性审核。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter3_E01_v18_unseen_sbs.jpg" src="static/experiments/videos/iter3_E01_v18_unseen_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">E01 · 未见新题 V18 基线（问题暴露）</span>
+              <span class="video-tag">V18 Baseline · 24.0s</span>
+            </div>
+            <p class="video-desc">诚实呈现 V18 在复杂多人宴会中的短板：角色走动略僵硬、局部玉佩道具易飞离、跨段熊外观有漂移。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-driver">
+        <strong>驱动下一版的核心问题 →</strong> 未见新题暴露两大顽疾：① 人物走动姿势别扭、偶发道具飞出去；② 提示词要求视频模型照搬无指白模的硬直手势，导致手物细微交互生硬，需要<strong>白模侧与视频提示词侧双向解决</strong>。
+      </div>
+    </article>
+
+    <!-- ==================== ITERATION 4 ==================== -->
+    <article class="iteration-card" id="iter-4">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 4</span>
+            <span class="badge badge-date">V19 · Two-Way Physics &amp; Prompt Upgrade</span>
+            <span class="badge badge-good">双向解决交互僵硬与道具飞出</span>
+          </div>
+          <h2 class="iter-title">V19 双向升级：自然行走生物力学 + 防道具飞出 + 两层白模遵循契约</h2>
+          <p class="iter-summary">
+            同时从 MuJoCo 物理侧和视频模型提示词侧双向入手：一边修好白模步态、刚体限速防飞出与畸形人体部件，一边建立“宏观严格遵循白模 + 微观接触自然重构”的两层契约。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 解决的具体缺点</div>
+          <ul class="triad-list">
+            <li><strong>人物走动僵硬 / 原地不动</strong>：步态摆幅不足，旧版 <code>-35°</code> 残余 <code>rest_arm_quats</code> 锁死手臂，走路显得呆板滑步。</li>
+            <li><strong>道具飞出 / 凭空漂浮</strong>：碰撞瞬时冲量导致小道具被弹飞，或未手持道具悬停半空未报错。</li>
+            <li><strong>手物交互照抄无指人偶</strong>：视频模型机械复制白模粗柱形手臂与抓取缝隙，画面出现“悬空捏空气”。</li>
+            <li><strong>畸形人偶构件</strong>：个别场景出现未挂靠孤立脖颈、重复静态人物零件或压扁比例人物。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 双向核心改动</div>
+          <ul class="triad-list">
+            <li><strong>白模物理侧（<code>mujoco_engine.py</code>）</strong>：重写行走步态生物力学（自然迈步/屈膝/反向摆臂/重心起伏）；锁死静态家具防被推飞；新增小道具防飞出速度限幅与非手持悬浮检测（<code>flying_props</code>）；清理孤立重复构件与扁平人偶比例；移除僵直手臂冻结角。</li>
+            <li><strong>视频模型侧（两层遵循契约）</strong>：升级 <code>ark-guided.md</code>、<code>h3-guided.md</code>、<code>prompt-refine.md</code> 与 <code>pipeline.py</code>——<strong>第一层严格锁死</strong>机位、构图、朝向、人物轨迹；<strong>第二层明确要求</strong>手握道具、承重接触由视频模型按真实物理与手指自然补全。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/mujoco_engine.py" target="_blank" rel="noopener noreferrer">mujoco_engine.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/instructions/prompt-refine.md" target="_blank" rel="noopener noreferrer">instructions/prompt-refine.md</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/pipeline.py" target="_blank" rel="noopener noreferrer">pipeline.py</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测结果</div>
+          <ul class="triad-list">
+            <li>在 5 个代表性问题白模及 <code>E01</code> Seg 3–4 实测中，人物行走流畅度大幅改善、无道具飞出，<code>E01 Seg 4</code> 抓取间隙降至 <code>gg=0</code> 并通过审片。</li>
+            <li>视频成片既保住了白模的机位与走位，又在端持玉佩/递物时呈现自然手指握持与重力感。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-block-title">
+        <span>🎬 实测四宫格前后对比（上排 V18 旧版白模/成片 ｜ 下排 V19 双向升级白模/成片）</span>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter4_E01_seg3_v18_vs_v19_2x2.jpg" src="static/experiments/videos/iter4_E01_seg3_v18_vs_v19_2x2.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">E01 片段 3 · 宴会举玉佩（V18 vs V19 四宫格）</span>
+              <span class="video-tag tag-compare">2×2 前后对比 · 6.0s</span>
+            </div>
+            <p class="video-desc">下排 V19 清理了多余人偶构件并启用两层白模契约，人物走动与举起绿色玉佩的手势明显更自然稳重。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter4_E01_seg4_v18_vs_v19_2x2.jpg" src="static/experiments/videos/iter4_E01_seg4_v18_vs_v19_2x2.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">E01 片段 4 · 宴会反转（V18 vs V19 四宫格）</span>
+              <span class="video-tag tag-pass">V19 PASS · 6.0s</span>
+            </div>
+            <p class="video-desc">下排 V19 角色站位清晰、手物握持自然、无道具飞出，成片顺利通过空间与连续性审核。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-driver">
+        <strong>驱动下一版的核心问题 →</strong> 接着进行了两项关键排查：① 测试更便宜的 Metaso MiniMax-H3 后端能否替代 Seedance 2.5；② 追查“为什么不同镜头之间熊的外观还是不够一致，难道没用外观库？”
+      </div>
+    </article>
+
+    <!-- ==================== ITERATION 5 ==================== -->
+    <article class="iteration-card" id="iter-5">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 5</span>
+            <span class="badge badge-date">V19 · Metaso H3 vs Seedance 2.5 + Full ID Library</span>
+            <span class="badge badge-good">根治外观库失效 Bug</span>
+          </div>
+          <h2 class="iter-title">视频后端横向对比 + 彻底打通跨段全量熊外观库（Full ID Library）</h2>
+          <p class="iter-summary">
+            先接入低成本的 Metaso MiniMax-H3（480P）做对照实测，确认质量短板后切回 Seedance 2.5 Flash；同时顺藤摸瓜挖出 4 处导致“外观库被静默删空”的隐蔽 Bug 并彻底修复，在未见 5 故事全量重跑。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 定位到的致命缺点</div>
+          <ul class="triad-list">
+            <li><strong>Metaso MiniMax-H3 短板明显</strong>：480P 画质偏糊、光影平淡，且当提示词出现白模面罩描述时容易发生<strong>彩色粘土人偶泄漏</strong>进成片。</li>
+            <li><strong>外观库被静默删空（4 处 Bug）</strong>：① <code>pipeline.py</code> 提交 Ark 前硬删除所有不含 <code>.ark-origin.json</code> 的角色肖像（早期规避真人脸的历史遗留代码），导致 Seedance 实际只收到 1 张首帧！② <code>prune_ark_video_references</code> 误剪首帧同角色参考；③ 首帧修复剥离了角色标签；④ 首帧生成未锁定 Seg 1 出镜角色肖像。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 底层核心改动</div>
+          <ul class="triad-list">
+            <li>新增 <code>metaso_video.py</code> 接入 <code>--video-provider metaso</code> 并收紧 <code>h3-guided.md</code> 防粘土泄漏，完成 4 题实测对比后按画质优先切回 Seedance 2.5 Flash。</li>
+            <li>全面打通 <strong>Full Bear Appearance Library</strong>（<code>CODE_MOVIES_KEEP_PERSON_REFS=1</code>）：修改 <code>pipeline.py</code>、<code>opening_alignment.py</code>、<code>opening_seed.py</code> 与 <code>ark_video.py</code>，每段稳定直传 <strong>3–5 张角色/道具外观库图</strong>，并对大 PNG 自动压成 JPEG 防止接口超时。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/metaso_video.py" target="_blank" rel="noopener noreferrer">metaso_video.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/ark_video.py" target="_blank" rel="noopener noreferrer">ark_video.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/opening_alignment.py" target="_blank" rel="noopener noreferrer">opening_alignment.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/pipeline.py" target="_blank" rel="noopener noreferrer">pipeline.py</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测结果</div>
+          <ul class="triad-list">
+            <li><strong>未见 5 故事全量重跑（5/5 成功）</strong>：审片通过率从 V18 的 <strong>6/19 (31.6%) 跃升至 9/19 (47.4%)</strong>（相对提升 +50%）。</li>
+            <li><strong><code>D01</code> 钢琴家达成 4/4 (100%) 全段通过</strong>；<code>B01</code> 外观参考图从 <code>[1,2,2]</code> 升至 <code>[3,4,5]</code>、<code>E01</code> 从 <code>[2,1,1]</code> 升至 <code>[5,4,4]</code>，跨镜头熊毛色与服饰一致性肉眼可见地稳住了。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-block-title">
+        <span>🎬 实测视频（Metaso H3 vs Seedance 2.5 正面对比 · 全量外观库 D01 4/4 全过 &amp; A02 遮挡保身份）</span>
+      </div>
+      <div class="video-grid cols-3">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter5_metaso_h3_vs_seedance_e01.jpg" src="static/experiments/videos/iter5_metaso_h3_vs_seedance_e01.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">E01 · Metaso H3 vs Seedance 2.5</span>
+              <span class="video-tag tag-compare">后端横评 · 24.2s</span>
+            </div>
+            <p class="video-desc">左：低价 Metaso MiniMax-H3 (480P)；右：Seedance 2.5 Flash + 全量外观库。右侧光影质感、毛发清晰度与身份一致度全面胜出。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter5_D01_v19_idlib_sbs.jpg" src="static/experiments/videos/iter5_D01_v19_idlib_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">D01 · 钢琴家（全量外观库 4/4 全通）</span>
+              <span class="video-tag tag-pass">4/4 PASS · 24.0s</span>
+            </div>
+            <p class="video-desc">跨时间跨度与多机位切换下，主角熊的面部特征、毛色与服装始终保持高度一致，4 段全部审片通过。</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter5_A02_v19_idlib_sbs.jpg" src="static/experiments/videos/iter5_A02_v19_idlib_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">A02 · 公交站大巴遮挡穿行</span>
+              <span class="video-tag">V19 ID-Lib · 17.0s</span>
+            </div>
+            <p class="video-desc">绿色公交车全屏遮挡穿过画面前后，撑伞主角熊的身份、穿着与站位保持连贯。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-driver">
+        <strong>驱动最终版 V20 的精准复检发现 →</strong> 人工逐帧审查 V19 的 <code>B01 Seg 3</code> 时，抓出两处直观硬伤：① <strong>“怎么吸过来的？”</strong>——柜台纸袋在没人碰的情况下被隔空吸进顾客熊手里（违反物理引擎）；② <strong>“这个包怎么长这个样子？”</strong>——绿色帆布包带子长成 57.5 cm 倾斜拖把杆，且人物脖子过粗过长、首帧脚底陷地。
+      </div>
+    </article>
+
+    <!-- ==================== ITERATION 6 (LATEST V20) ==================== -->
+    <article class="iteration-card highlight-latest" id="iter-6">
+      <div class="iter-header">
+        <div>
+          <div class="iter-badges">
+            <span class="badge badge-ver">Iteration 6 · LATEST</span>
+            <span class="badge badge-date">V20 · PROXY_VERSION = 20</span>
+            <span class="badge badge-good">当前线上最新主线（已推送 GitHub）</span>
+          </div>
+          <h2 class="iter-title">V20 终极物理与几何修复：真实接触门控防隔空吸物 + 自动递物 IK + 包袋/人体清洗</h2>
+          <p class="iter-summary">
+            以完全通用、零场景硬编码的方式彻底根治“隔空吸物”与畸形包袋/粗脖问题，并在 <code>B01</code> 片段 3–4 上完成端到端 Seedance 2.5 Flash + 全量外观库实测验证。
+          </p>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="triad-box box-flaw">
+          <div class="triad-head">🔴 精准定位的物理与建模 Bug</div>
+          <ul class="triad-list">
+            <li><strong>违反物理引擎的隔空吸物</strong>：旧版对移动道具无条件激活 <code>mocap_pos</code> 焊接约束，哪怕没人触碰也会隔空把纸袋从柜台吸到手中。</li>
+            <li><strong>单方伸手、无人递出</strong>：交接道具只绑了接收方手臂 IK，递出方手臂未参与，导致白模缺失真实手递手动作。</li>
+            <li><strong>畸形包袋与人体比例</strong>：帆布包生成了高达 0.96 m 的倾斜刚性 T 型杆状提手（酷似绿拖把）；蓝熊脖子粗如水管（28 cm）且首帧脚陷地面触发 200 kN 冲击力。</li>
+            <li><strong>Ark 中文提示词误触发敏感拦截</strong>：修复提示词组合触发 HTTP 400 误拦。</li>
+          </ul>
+        </div>
+        <div class="triad-box box-change">
+          <div class="triad-head">🔧 V20 通用级底层改动</div>
+          <ul class="triad-list">
+            <li><strong>真实接触门控（Anti-Telekinesis Contact Gate）</strong>：在 <code>mujoco_engine.py</code> 中，小道具若无任何演员手/前臂进入其 3D 包围盒 <code>0.28 m</code> 内，物理引擎<strong>拒绝施加 mocap 牵引</strong>（按真实重力静止/下落）并上报 <code>telekinetic_unheld_motion</code>。</li>
+            <li><strong>自动递物双臂 IK + 全臂展</strong>：检测道具从另一角色附近移动时自动绑定递出方手臂 IK，并放宽伸臂衰减区间至 <code>1.45–1.75×</code>，实现实体手递手交接。</li>
+            <li><strong>包袋提手 / 肩包挂位 / 脖颈与脚底清洗器</strong>：自动将超高倾斜 T 杆包带替换为标准直立双提手（<code>≤ 0.16 m</code>）；肩包自动避开持物手挂在空闲侧胯部；限幅管状粗脖并抬升陷地骨盆；泛化 <code>ark_opening.py</code> 误拦重试。</li>
+          </ul>
+          <div class="code-links">
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/mujoco_engine.py" target="_blank" rel="noopener noreferrer">mujoco_engine.py</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/geometry.py" target="_blank" rel="noopener noreferrer">geometry.py (V20)</a>
+            <a class="code-chip" href="https://github.com/yueyi-liu-2008/code-for-movies-code/blob/main/movie/ark_opening.py" target="_blank" rel="noopener noreferrer">ark_opening.py</a>
+          </div>
+        </div>
+        <div class="triad-box box-result">
+          <div class="triad-head">🟢 实测结果（B01 全面蜕变）</div>
+          <ul class="triad-list">
+            <li><strong><code>B01 Seg 3</code> 物理全零异常</strong>：<code>pen=0, maxF=133.1N, blk=0, fly=0, walk=0, gg=0</code>；红熊从右侧实体伸臂将纸袋亲手递入蓝熊手中，绿帆布包变回规整双提手方包，脖子比例自然。</li>
+            <li><strong><code>B01 Seg 3</code> 成片从失败变一次通过</strong>：旧版 V19 <code>pass=False</code>（双纸袋+店员瞬移左下角） → V20 <strong><code>pass=True</code>（<code>spatial_alignment: matched</code>，单纸袋手递手，4 张外观图全命中）</strong>！</li>
+            <li><strong><code>B01 Seg 4</code> 物理导演自主纠偏</strong>：自动检测到帆布包阻挡左腿（<code>max_lag=0.196m</code>），自主改挂 <code>shoulder_bag</code> 使 <code>blk=0</code>；全片通过率提升至 <strong>3/4</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="video-block-title">
+        <span>🎬 V20 终极实测视频（B01 Seg 3 &amp; Seg 4 前后四宫格对比 + 最新完整 4 段白模/成片并排）</span>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter6_B01_seg3_v19_vs_v20_2x2.jpg" src="static/experiments/videos/iter6_B01_seg3_v19_vs_v20_2x2.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">B01 片段 3 · V19 vs V20 四宫格（全场最直观修复）</span>
+              <span class="video-tag tag-pass">V19 FAIL → V20 PASS · 6.0s</span>
+            </div>
+            <p class="video-desc">注意看 <strong>2.4s 处</strong>：上排 V19 白模绿包像拖把杆、脖子粗长且橙纸袋隔空飞来，成片错画出两个纸袋；下排 V20 白模红熊实体伸手递包、绿包规整、成片空间与手递手动作精准对齐！</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter6_B01_seg4_v19_vs_v20_2x2.jpg" src="static/experiments/videos/iter6_B01_seg4_v19_vs_v20_2x2.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">B01 片段 4 · V19 vs V20 四宫格（导演自主修卡腿）</span>
+              <span class="video-tag tag-compare">blk=0 · 5 张外观图 · 5.0s</span>
+            </div>
+            <p class="video-desc">下排 V20 MuJoCo 导演自主将卡腿的帆布包切为肩包消除阻挡，成片前景店员熊与走动落座的顾客熊比例清晰自然（注：白模里店员弯腰偏深，自动审片偏严标了轻微偏差）。</p>
+          </div>
+        </div>
+        <div class="video-card featured-wide">
+          <video controls playsinline preload="metadata" poster="static/experiments/posters/iter6_B01_v20_full_sbs.jpg" src="static/experiments/videos/iter6_B01_v20_full_sbs.mp4"></video>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <span class="video-title">B01 完整 4 段全片并排展示（V20 MuJoCo 白模 ｜ Seedance 2.5 Flash + 全量外观库）</span>
+              <span class="video-tag tag-pass">最新成片 · 3/4 PASS · 22.0s</span>
+            </div>
+            <p class="video-desc">完整展示 4 个机位连贯切换（进店点单 → 装袋特写 → 柜台手递手交接 → 转身赴座），全片每段传入 3–5 张外观库参考图，双熊毛色、皮衣、围裙与绿色帆布包跨镜头高度稳定。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="final-callout">
+        <strong>当前状态与下一步：</strong> V20 流水线代码已通过密钥与零故事泄漏审计并推送至 <a href="https://github.com/yueyi-liu-2008/code-for-movies-code" target="_blank" rel="noopener noreferrer">code-for-movies-code</a>（<code>main @ f5507ad</code>）。后续可直接将 V20 批量推广重跑至其余未见故事（<code>A02/C01/D01/E01</code>）并继续微调坐姿末端落座姿态。
+      </div>
+    </article>
+
+    <!-- ==================== QUANTITATIVE SUMMARY ==================== -->
+    <section class="summary-section" id="metrics">
+      <h2>全版本量化演进总览</h2>
+      <p class="summary-sub">以下全部数字均直接统计自各轮实测落盘的 <code>progress.json</code>、<code>ark-inputs.json</code> 与 MuJoCo 仿真报告。</p>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-title">B01 重点故事审片通过率演进</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V18（无外观库，旧物理）</span><strong>1 / 4 (25%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-muted" style="width: 25%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V19（全量外观库，仍有吸物/畸形包）</span><strong>2 / 4 (50%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-warn" style="width: 50%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V20（真实接触门控 + 包/脖修正）</span><strong>3 / 4 (75%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-good" style="width: 75%"></div></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">未见 5 故事总审片通过率（19 段）</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V18 Unseen-5 基线（缺外观库）</span><strong>6 / 19 (31.6%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-muted" style="width: 31.6%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V19 Metaso MiniMax-H3 (4 题)</span><strong>6 / 15 (40.0%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-warn" style="width: 40%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>V19 Seedance 2.5 + 全量外观库</span><strong>9 / 19 (47.4%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-good" style="width: 47.4%"></div></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">已测 5 故事成片率与通过率（含 D05）</div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Baseline Three.js（真人版，D05 中断）</span><strong>4/5 成片 · 53%</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-muted" style="width: 53%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>MuJoCo V4 + 拟人熊 + Seedance 2.5</span><strong>5/5 成片 · 70.6%</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-good" style="width: 70.6%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>D01（V19 全量外观库单题最佳）</span><strong>4 / 4 (100%)</strong></div>
+            <div class="bar-track"><div class="bar-fill fill-good" style="width: 100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="metrics-table">
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>白模引擎 / 渲染</th>
+              <th>视频后端 &amp; 参考图</th>
+              <th>核心解决的缺点</th>
+              <th>实测表现</th>
+              <th>遗留问题</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Iter 1 · Baseline</strong></td>
+              <td>Three.js 关键帧插值</td>
+              <td>Seedance / H3（真人，1 张首帧）</td>
+              <td>搭建多镜头闭环评测基线</td>
+              <td>11/15 完成（4 题被真人审核拦截）</td>
+              <td>无物理引擎、穿模悬浮、光影干扰、人脸风控</td>
+            </tr>
+            <tr>
+              <td><strong>Iter 2 · MuJoCo V4</strong></td>
+              <td>MuJoCo <code>mj_step</code> + IK + 视频回检导演</td>
+              <td>白模全量重渲对比（11+4 题）</td>
+              <td>穿模、搬桌、手推车乱扔篮子、篮球缺物理、暗调阴影、未看视频回检</td>
+              <td>15 题白模物理/视觉显著稳定</td>
+              <td>真人审核风险仍在；圆头正背面朝向不明确</td>
+            </tr>
+            <tr>
+              <td><strong>Iter 3 · V18 Bear</strong></td>
+              <td>MuJoCo + 拟人熊朝向面罩/胸斑</td>
+              <td>Seedance 2.5 Flash（1–2 图）</td>
+              <td>规避真人风控、明确面部朝向、强化机位遵循</td>
+              <td>已测 5 题 <strong>100% 成片、70.6% 通过</strong>；未见 5 题 <code>6/19</code></td>
+              <td>部分行走僵硬、偶发道具飞出、跨段熊外观漂移</td>
+            </tr>
+            <tr>
+              <td><strong>Iter 4 · V19 Two-Way</strong></td>
+              <td>MuJoCo 步态 + 防飞出 + 两层契约</td>
+              <td>Seedance 2.5 Flash</td>
+              <td>行走滑步/不动、道具飞出、死搬人偶手势</td>
+              <td><code>E01 Seg 4</code> <code>gg=0</code> 并审片通过</td>
+              <td>跨镜头外观一致性仍不足，需查外观库链路</td>
+            </tr>
+            <tr>
+              <td><strong>Iter 5 · H3 &amp; ID-Lib</strong></td>
+              <td>MuJoCo V19</td>
+              <td>对比 Metaso H3 vs Seedance（<strong>3–5 张外观库图</strong>）</td>
+              <td>验证低价后端短板；根治 4 处外观库被删空 Bug</td>
+              <td>未见 5 题 <strong>9/19 (+50%)</strong>，<code>D01</code> <strong>4/4 全过</strong></td>
+              <td><code>B01 Seg 3</code> 暴露隔空吸纸袋、拖把杆绿包与粗脖</td>
+            </tr>
+            <tr class="row-latest">
+              <td><strong>Iter 6 · V20 (最新)</strong></td>
+              <td><strong>MuJoCo V20 真实接触门控 + 递物 IK + 几何清洗</strong></td>
+              <td><strong>Seedance 2.5 Flash + 全量外观库 (3–5 图)</strong></td>
+              <td><strong>消灭隔空吸物、自动手递手 IK、清洗畸形包带/粗脖/陷脚</strong></td>
+              <td><strong><code>B01</code> 3/4 通过；Seg 3 <code>pen=0, blk=0, fly=0, gg=0</code> 且一次过审</strong></td>
+              <td>Seg 4 店员白模弯腰偏深；待批量推全至其余 4 题</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>Code for Movies · NLP课程第15组 · 实验演进汇报（更新至 2026-12-10 · V20）</div>
+    <div>
+      <a href="index.html">项目主页</a> ·
+      <a href="gallery.html">Gallery</a> ·
+      <a href="https://github.com/yueyi-liu-2008/code-for-movies-code" target="_blank" rel="noopener noreferrer">GitHub 代码仓库</a>
+    </div>
+  </footer>
+
+  <script>
+    // Ensure only one video plays at a time so side-by-side review stays crisp
+    const allVideos = Array.from(document.querySelectorAll('video'));
+    allVideos.forEach((v) => {
+      v.addEventListener('play', () => {
+        allVideos.forEach((other) => {
+          if (other !== v && !other.paused) other.pause();
+        });
+      });
+    });
+
+    // Highlight active section pill while scrolling
+    const pills = Array.from(document.querySelectorAll('.nav-pill'));
+    const targets = pills
+      .map((p) => document.querySelector(p.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && targets.length) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              pills.forEach((p) =>
+                p.classList.toggle('active', p.getAttribute('href') === '#' + e.target.id)
+              );
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -65% 0px' }
+      );
+      targets.forEach((t) => obs.observe(t));
+    }
+  </script>
+</body>
+</html>
